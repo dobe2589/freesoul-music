@@ -3,7 +3,7 @@ import { auth, db, googleProvider, handleFirestoreError, OperationType, getDirec
 import { signInWithPopup, onAuthStateChanged, User, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { motion } from 'motion/react';
-import { LOCATIONS, LocationData, TimelineEvent } from '../constants';
+import { LOCATIONS, LocationData, TimelineEvent, MainLine } from '../constants';
 import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2 } from 'lucide-react';
 
 const ADMIN_EMAIL = "dobe2589@gmail.com";
@@ -31,6 +31,7 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
   // Timeline Data
   const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([]);
+  const [mainLines, setMainLines] = useState<MainLine[]>([]);
   const [activeTab, setActiveTab] = useState<'locations' | 'timeline'>('locations');
 
   useEffect(() => {
@@ -65,6 +66,17 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         const missingFromRemote = LOCATIONS.filter(l => !remoteIds.has(l.id));
         setLocalLocations([...fetched, ...missingFromRemote]);
       }
+
+      // Fetch Main Lines
+      const linesSnap = await getDocs(collection(db, 'main_lines'));
+      let fetchedLines: MainLine[] = [];
+      if (!linesSnap.empty) {
+        fetchedLines = linesSnap.docs.map(d => ({ ...d.data(), id: d.id } as MainLine));
+      }
+      if (fetchedLines.length === 0) {
+        fetchedLines = [{ id: 'main', name: '預設主線', color: '#7af0ff', order: 0 }];
+      }
+      setMainLines(fetchedLines.sort((a, b) => a.order - b.order));
 
       // Fetch Timeline
       const timelineSnap = await getDocs(collection(db, 'timeline'));
@@ -217,8 +229,73 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     }
   };
 
+  const addMainLine = () => {
+    const newId = `line-${Date.now()}`;
+    const newLine: MainLine = {
+      id: newId,
+      name: "新主線路徑",
+      color: "#a855f7", // default hex purple
+      order: mainLines.length > 0 ? Math.max(...mainLines.map(ml => ml.order)) + 1 : 0
+    };
+    setMainLines([...mainLines, newLine]);
+  };
+
+  const handleSaveMainLine = async (line: MainLine) => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      await setDoc(doc(db, 'main_lines', line.id), line);
+      setFeedback({ msg: `主線「${line.name}」已同步至雲端！`, type: 'success' });
+    } catch (e: any) {
+      console.error('Save mainline error:', e);
+      setFeedback({ msg: `儲存失敗！${e.message}`, type: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const [deletingLineId, setDeletingLineId] = useState<string | null>(null);
+
+  const handleDeleteMainLine = async (id: string, name: string) => {
+    if (!user) return;
+    if (id === 'main') {
+      alert('無法刪除預設主線！');
+      return;
+    }
+    
+    if (deletingLineId !== id) {
+      setDeletingLineId(id);
+      setTimeout(() => setDeletingLineId(prev => prev === id ? null : prev), 3000);
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await deleteDoc(doc(db, 'main_lines', id));
+      setMainLines(prev => prev.filter(ml => ml.id !== id));
+      // Also clean up any timeline events that referred to this track
+      setTimelineEvents(prev => prev.map(evt => {
+        if (evt.tracks && evt.tracks.includes(id)) {
+          return {
+            ...evt,
+            tracks: evt.tracks.filter(tid => tid !== id)
+          };
+        }
+        return evt;
+      }));
+      setFeedback({ msg: `已從雲端移除主線「${name}」`, type: 'success' });
+      setDeletingLineId(null);
+    } catch (e: any) {
+      console.error('Delete mainline error:', e);
+      setFeedback({ msg: `刪除失敗！${e.message}`, type: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const addTimelineEvent = () => {
     const newId = `event-${Date.now()}`;
+    const defaultTrack = mainLines.length > 0 ? mainLines[0].id : 'main';
     const newEvent: TimelineEvent = {
       id: newId,
       year: "20XX",
@@ -226,7 +303,8 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       description: "說明此事件發生的內容...",
       type: 'main',
       order: timelineEvents.length > 0 ? Math.max(...timelineEvents.map(e => e.order)) + 1 : 0,
-      media: []
+      media: [],
+      tracks: [defaultTrack]
     };
     setTimelineEvents([...timelineEvents, newEvent]);
   };
@@ -904,6 +982,94 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </div>
             </div>
 
+            {/* Main Lines Track Manager */}
+            <div className="glass p-6 rounded-3xl border border-white/5 space-y-6">
+              <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                <div>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-[#7af0ff]">主線路徑設定 (Timeline Tracks)</h3>
+                  <p className="text-[10px] text-white/40">管理多條可重疊的敘事主軌道，主軌道可設置代表色</p>
+                </div>
+                <button 
+                  onClick={addMainLine}
+                  className="px-4 py-1.5 bg-[#7af0ff] text-black font-black text-[10px] uppercase tracking-wider rounded-lg hover:scale-105 transition-transform"
+                >
+                  + 新增主線軌
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                {mainLines.map((line, lIdx) => (
+                  <div key={line.id} className="bg-white/5 p-4 rounded-xl border border-white/5 space-y-3 relative">
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1">
+                        <label className="block text-[8px] text-white/40 uppercase mb-1 font-bold">主軌名稱</label>
+                        <input 
+                          type="text" 
+                          value={line.name} 
+                          onChange={e => {
+                            const next = [...mainLines];
+                            next[lIdx].name = e.target.value;
+                            setMainLines(next);
+                          }} 
+                          className="w-full bg-black/40 border border-white/10 rounded-lg p-2 text-xs text-white" 
+                        />
+                      </div>
+                      <div className="w-16">
+                        <label className="block text-[8px] text-white/40 uppercase mb-1 font-bold">代表色</label>
+                        <input 
+                          type="color" 
+                          value={line.color?.startsWith('#') ? line.color : `#${line.color}`}
+                          onChange={e => {
+                            const next = [...mainLines];
+                            next[lIdx].color = e.target.value;
+                            setMainLines(next);
+                          }} 
+                          className="w-full h-8 bg-transparent border-none rounded cursor-pointer p-0 block" 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[8px] text-white/40">排序</span>
+                        <input 
+                          type="number" 
+                          value={line.order} 
+                          onChange={e => {
+                            const next = [...mainLines];
+                            next[lIdx].order = Number(e.target.value);
+                            setMainLines(next);
+                          }} 
+                          className="w-12 bg-black/40 border border-white/10 rounded px-1 py-0.5 text-xs text-white" 
+                        />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {line.id !== 'main' && (
+                          <button 
+                            onClick={() => handleDeleteMainLine(line.id, line.name)}
+                            className={`px-2 py-1 rounded text-[9px] font-bold uppercase tracking-widest transition-all ${
+                              deletingLineId === line.id 
+                                ? 'bg-red-600 text-white animate-pulse' 
+                                : 'bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500 hover:text-white'
+                            }`}
+                          >
+                            {deletingLineId === line.id ? '再按確認' : '刪除'}
+                          </button>
+                        )}
+                        <button 
+                          disabled={saving}
+                          onClick={() => handleSaveMainLine(line)}
+                          className="px-2 py-1 bg-purple-500/30 border border-purple-500/20 text-purple-300 hover:bg-purple-500 hover:text-white text-[9px] font-bold rounded transition-colors"
+                        >
+                          儲存
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-6">
               {timelineEvents.map((event, idx) => (
                 <div key={event.id} className="glass p-8 rounded-3xl border border-white/5 relative group/card">
@@ -974,6 +1140,45 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                                    ))}
                                  </select>
                                )}
+
+                           {event.type === 'main' && (
+                             <div className="mt-4">
+                               <label className="block text-[10px] text-white/30 uppercase mb-2 font-bold tracking-wider">所屬主軌道 (可選擇多條主線路徑以支持重疊)</label>
+                               <div className="flex flex-wrap gap-2">
+                                 {mainLines.map(line => {
+                                   const hasTrack = (event.tracks || []).includes(line.id) || (line.id === 'main' && (!event.tracks || event.tracks.length === 0));
+                                   return (
+                                     <button
+                                       key={line.id}
+                                       type="button"
+                                       onClick={() => {
+                                         const next = [...timelineEvents];
+                                         const currentTracks = next[idx].tracks || [];
+                                         let newTracks: string[];
+                                         if (hasTrack) {
+                                           newTracks = currentTracks.filter(tid => tid !== line.id);
+                                           if (newTracks.length === 0) newTracks = [line.id];
+                                         } else {
+                                           newTracks = [...currentTracks, line.id];
+                                         }
+                                         next[idx].tracks = newTracks;
+                                         setTimelineEvents(next);
+                                       }}
+                                       className="px-3 py-1.5 rounded-xl border text-[10px] font-bold transition-all flex items-center gap-1.5 cursor-pointer text-left focus:outline-none"
+                                       style={{
+                                         borderColor: hasTrack ? line.color : 'rgba(255,255,255,0.1)',
+                                         backgroundColor: hasTrack ? `${line.color}15` : 'transparent',
+                                         color: hasTrack ? line.color : 'rgba(255,255,255,0.4)'
+                                       }}
+                                     >
+                                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: line.color }} />
+                                       {line.name}
+                                     </button>
+                                   );
+                                 })}
+                               </div>
+                             </div>
+                           )}
                              </div>
                           </div>
 

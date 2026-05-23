@@ -17,6 +17,13 @@ export interface LocationData {
   isArchive?: boolean;
 }
 
+export interface MainLine {
+  id: string;
+  name: string;
+  color: string;
+  order: number;
+}
+
 export interface TimelineEvent {
   id: string;
   year: string;
@@ -33,6 +40,7 @@ export interface TimelineEvent {
   }[];
   image?: string;
   order: number;
+  tracks?: string[]; // The main line tracks this event belongs to (enables overlaps)
 }
 
 export const LOCATIONS: LocationData[] = [

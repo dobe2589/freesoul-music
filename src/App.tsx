@@ -88,7 +88,7 @@ export default function App() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
           >
-            <Cover onEnter={goToMap} />
+            <Cover onEnter={goToMap} onEnterTimeline={() => setView('timeline')} />
           </motion.div>
         ) : view === 'timeline' ? (
           <motion.div
@@ -112,7 +112,7 @@ export default function App() {
             <div className="fixed top-6 left-6 z-50 flex items-center gap-3">
               <button 
                 onClick={goToCover}
-                className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-white/60 hover:text-white"
+                className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-white/60 hover:text-white"
               >
                 <ChevronLeft size={16} />
                 <span className="text-[10px] font-bold tracking-widest uppercase text-white/60">回封面</span>
@@ -120,10 +120,14 @@ export default function App() {
               
               <button 
                 onClick={() => setView('timeline')}
-                className="flex items-center gap-2 px-4 py-2 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-full transition-all text-purple-400 font-bold group"
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95"
               >
-                <History size={16} className="group-hover:rotate-[-20deg] transition-transform" />
-                <span className="text-[10px] tracking-widest uppercase">宇宙紀事</span>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                <History size={16} className="group-hover:rotate-[-45deg] transition-transform text-cyan-300 group-hover:text-white" />
+                <span className="text-[11px] tracking-[0.2em] font-black uppercase">宇宙紀事 · Chronos</span>
               </button>
             </div>
 

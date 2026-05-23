@@ -3,13 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { LOCATIONS, LocationData } from '../constants';
 import { auth, db, getDirectImageUrl } from '../lib/firebase';
 import { doc, collection, onSnapshot } from 'firebase/firestore';
-import { X, ArrowRight, Youtube, Apple, Disc, Music } from 'lucide-react';
+import { X, ArrowRight, Youtube, Apple, Disc, Music, History } from 'lucide-react';
 
 interface CoverProps {
   onEnter: () => void;
+  onEnterTimeline?: () => void;
 }
 
-const Cover: React.FC<CoverProps> = ({ onEnter }) => {
+const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline }) => {
   const [hoveredPanel, setHoveredPanel] = useState<string | null>(null);
   const [cycleIndex, setCycleIndex] = useState(0);
   const [selectedCharacter, setSelectedCharacter] = useState<LocationData | null>(null);
@@ -94,6 +95,113 @@ const Cover: React.FC<CoverProps> = ({ onEnter }) => {
           referrerPolicy="no-referrer"
         />
       </div>
+
+      {/* Floating Space-Time Vortex to Timeline */}
+      {onEnterTimeline && (
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="fixed top-6 left-6 md:top-10 md:left-10 z-50 flex flex-col items-center group cursor-pointer"
+          onClick={onEnterTimeline}
+        >
+          <div className="relative w-16 h-16 md:w-24 md:h-24 flex items-center justify-center">
+            {/* Cosmic Glow Aura */}
+            <div className="absolute inset-0 bg-purple-600/10 group-hover:bg-purple-600/35 rounded-full blur-[20px] transition-all duration-700 pointer-events-none" />
+            <div className="absolute inset-1.5 bg-cyan-600/5 group-hover:bg-cyan-600/25 rounded-full blur-[14px] transition-all duration-700 pointer-events-none" />
+            
+            {/* Ring 1 - Outer dashed constellation ring */}
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 rounded-full border border-dashed border-purple-500/20 group-hover:border-purple-400/50 transition-colors duration-500"
+            />
+            
+            {/* Ring 2 - Orbit particle ring */}
+            <motion.div 
+              animate={{ rotate: -360 }}
+              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-1.5 rounded-full border border-dotted border-cyan-500/10 group-hover:border-cyan-400/40 transition-colors duration-500"
+            />
+
+            {/* Ring 3 - Double solid focus line */}
+            <motion.div 
+              animate={{ rotate: 180 }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-3 rounded-full border-[1.5px] border-double border-pink-500/10 group-hover:border-pink-400/35 transition-colors duration-500"
+            />
+
+            {/* Vortex Swirling Gravitational Waves */}
+            <motion.div 
+              animate={{ rotate: 360 }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-3 overflow-hidden rounded-full flex items-center justify-center"
+            >
+              <svg className="w-full h-full opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" viewBox="0 0 100 100">
+                <defs>
+                  <linearGradient id="portal-swirl-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#a855f7" />
+                    <stop offset="35%" stopColor="#f43f5e" />
+                    <stop offset="70%" stopColor="#06b6d4" />
+                    <stop offset="100%" stopColor="transparent" />
+                  </linearGradient>
+                </defs>
+                {/* Swirling arms of the vortex */}
+                {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                  <path
+                    key={angle}
+                    d="M 50 50 C 55 35, 75 35, 80 50 C 85 65, 70 80, 50 80 C 30 80, 15 65, 20 50"
+                     fill="none"
+                    stroke="url(#portal-swirl-gradient)"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    transform={`rotate(${angle} 50 50) scale(0.9)`}
+                    className="opacity-40 group-hover:opacity-80 transition-opacity duration-500"
+                  />
+                ))}
+              </svg>
+            </motion.div>
+
+            {/* Swirling center particle stream */}
+            <motion.div 
+              animate={{ rotate: -720 }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-4 pointer-events-none"
+            >
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-cyan-400 blur-[0.5px]" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-pink-400 blur-[0.5px]" />
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-0.5 rounded-full bg-purple-400 blur-[0.5px]" />
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-0.5 h-0.5 rounded-full bg-yellow-400 blur-[0.5px]" />
+            </motion.div>
+
+            {/* Center core: Pulsing event horizon */}
+            <motion.div 
+              animate={{ 
+                scale: [0.93, 1.12, 0.93],
+                boxShadow: [
+                  "0 0 10px rgba(168, 85, 247, 0.4)",
+                  "0 0 20px rgba(244, 63, 94, 0.6)",
+                  "0 0 10px rgba(168, 85, 247, 0.4)"
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-6 h-6 md:w-8 md:h-8 rounded-full bg-black/80 border border-purple-500/50 flex items-center justify-center z-10 group-hover:border-cyan-400 transition-colors duration-500"
+            >
+              <History size={13} className="text-purple-300 group-hover:text-cyan-300 transition-colors duration-500 animate-[spin_10s_linear_infinite_reverse]" />
+            </motion.div>
+          </div>
+
+          {/* Labels under the vortex */}
+          <div className="mt-1.5 text-center pointer-events-none">
+            <span className="block text-[8px] md:text-[10px] font-black tracking-[0.3em] bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent group-hover:from-cyan-300 group-hover:to-purple-300 transition-all duration-500 uppercase">
+              宇宙紀事
+            </span>
+            <span className="block text-[5px] md:text-[6px] text-white/30 tracking-[0.4em] uppercase font-bold mt-0.5 group-hover:text-cyan-400/50 transition-colors duration-500">
+              Chronos Portal
+            </span>
+          </div>
+        </motion.div>
+      )}
 
       {/* Top Brand Area */}
       <div className="relative z-20 flex flex-col items-center pt-8 md:pt-20">

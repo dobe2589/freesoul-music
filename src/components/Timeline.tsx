@@ -10,6 +10,26 @@ export default function Timeline({ onBack }: { onBack: () => void }) {
   const [events, setEvents] = useState<TimelineEvent[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<TimelineEvent | null>(null);
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
+  
+  const [selectedTrack, setSelectedTrack] = useState<string>('all');
+  const [mainLines, setMainLines] = useState<{ id: string; name: string; color: string }[]>([]);
+
+  useEffect(() => {
+    const qLines = query(collection(db, 'main_lines'), orderBy('order', 'asc'));
+    const unsubLines = onSnapshot(qLines, (snap) => {
+      const fetched = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      })) as { id: string; name: string; color: string }[];
+      
+      if (fetched.length === 0) {
+        setMainLines([{ id: 'main', name: '預設主線', color: '#06b6d4' }]);
+      } else {
+        setMainLines(fetched);
+      }
+    });
+    return unsubLines;
+  }, []);
 
   useEffect(() => {
     const q = query(collection(db, 'timeline'), orderBy('order', 'asc'));
@@ -23,7 +43,18 @@ export default function Timeline({ onBack }: { onBack: () => void }) {
     return unsub;
   }, []);
 
-  const mainEvents = events.filter(e => !e.parentId);
+  const mainEvents = events.filter(e => {
+    const isMainType = e.type === 'main' || (!e.parentId && e.type !== 'branch');
+    if (!isMainType) return false;
+
+    if (selectedTrack === 'all') return true;
+
+    const tracks = e.tracks || [];
+    if (tracks.length === 0) {
+      return selectedTrack === 'main';
+    }
+    return tracks.includes(selectedTrack);
+  });
   
   const getBranches = (parentId: string) => {
     return events.filter(e => e.parentId === parentId);
@@ -53,6 +84,47 @@ export default function Timeline({ onBack }: { onBack: () => void }) {
           </div>
         </div>
       </header>
+
+      {/* Main Track Filter Controls */}
+      <div className="relative z-20 bg-black/40 border-b border-white/5 py-3 px-6 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 overflow-hidden">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+            <span className="text-[10px] text-white/40 font-black uppercase tracking-widest shrink-0">軌道時間主線選擇 (平行時空切換)</span>
+          </div>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-1">
+            <button
+              onClick={() => setSelectedTrack('all')}
+              className={`px-3.5 py-1.5 rounded-full text-[9px] font-black tracking-wider uppercase transition-all duration-300 flex items-center gap-1.5 cursor-pointer border ${
+                selectedTrack === 'all'
+                  ? 'bg-accent/15 border-accent text-accent shadow-[0_0_15px_rgba(122,240,255,0.2)]'
+                  : 'bg-white/5 border-white/5 text-white/40 hover:text-white/70 hover:border-white/10'
+              }`}
+            >
+              顯示全部
+            </button>
+            {mainLines.map(line => {
+              const isActive = selectedTrack === line.id;
+              return (
+                <button
+                  key={line.id}
+                  onClick={() => setSelectedTrack(line.id)}
+                  className="px-3.5 py-1.5 rounded-full text-[9px] font-black tracking-wider uppercase transition-all duration-300 flex items-center gap-1.5 cursor-pointer border"
+                  style={{
+                    borderColor: isActive ? line.color : 'rgba(255,255,255,0.05)',
+                    backgroundColor: isActive ? `${line.color}15` : 'rgba(255,255,255,0.05)',
+                    color: isActive ? line.color : 'rgba(255,255,255,0.4)',
+                    boxShadow: isActive ? `0 0 15px ${line.color}20` : 'none'
+                  }}
+                >
+                  <span className="w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: line.color }} />
+                  {line.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
       {/* Timeline Content */}
       <main className="relative flex-1 overflow-x-auto overflow-y-auto custom-scrollbar p-4 md:p-20 scroll-smooth">
@@ -92,6 +164,26 @@ export default function Timeline({ onBack }: { onBack: () => void }) {
                           <img src={getDirectImageUrl(event.image)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={event.title} />
                         </div>
                       )}
+                      {/* Event Tracks Indicator (Tags) */}
+                      <div className={`flex flex-wrap gap-1.5 mb-2.5 ${idx % 2 === 0 ? 'md:justify-end' : 'md:justify-start'} justify-start`}>
+                        {mainLines.filter(line => 
+                          (event.tracks || []).includes(line.id) || (line.id === 'main' && (!event.tracks || event.tracks.length === 0))
+                        ).map(line => (
+                          <span 
+                            key={line.id} 
+                            className="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider border flex items-center gap-1.5"
+                            style={{
+                              borderColor: `${line.color}30`,
+                              backgroundColor: `${line.color}10`,
+                              color: line.color
+                            }}
+                          >
+                            <span className="w-1 h-1 rounded-full animate-pulse" style={{ backgroundColor: line.color }} />
+                            {line.name}
+                          </span>
+                        ))}
+                      </div>
+
                       <h3 className="text-lg md:text-xl font-bold mb-2 group-hover:text-accent transition-colors">{event.title}</h3>
                       <p className="text-white/40 text-xs md:text-sm line-clamp-2 italic">「{event.description}」</p>
                       
