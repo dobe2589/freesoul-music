@@ -78,6 +78,36 @@
         }
       },
       "required": ["id", "year", "title", "description", "type", "order"]
+    },
+    "Singer": {
+      "title": "Singer/Artist",
+      "description": "A music artist or group who creates albums",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "order"]
+    },
+    "Album": {
+      "title": "Music Album",
+      "description": "An album associated with a singer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "singerId": { "type": "string" },
+        "title": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "spotifyEmbedUrl": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "singerId", "title", "coverImage", "spotifyEmbedUrl", "order"]
     }
   },
   "firestore": {
@@ -92,6 +122,14 @@
     "timeline/{eventId}": {
       "schema": "TimelineEvent",
       "description": "FreeSoul Universe timeline events"
+    },
+    "singers/{singerId}": {
+      "schema": "Singer",
+      "description": "Singer / Artist profile data"
+    },
+    "albums/{albumId}": {
+      "schema": "Album",
+      "description": "Singer album data with Spotify embed codes"
     }
   }
 }

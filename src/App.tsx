@@ -6,17 +6,17 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LOCATIONS, LocationData } from './constants';
-import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft } from 'lucide-react';
+import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History } from 'lucide-react';
 import Cover from './components/Cover';
 import Admin from './components/Admin';
 import Timeline from './components/Timeline';
+import SingerAlbums from './components/SingerAlbums';
 import { db, getDirectImageUrl } from './lib/firebase';
 import { collection, onSnapshot, doc } from 'firebase/firestore';
-import { History } from 'lucide-react';
 
 export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
-  const [view, setView] = useState<'cover' | 'map' | 'timeline'>('cover');
+  const [view, setView] = useState<'cover' | 'map' | 'timeline' | 'singerAlbums'>('cover');
   const [locations, setLocations] = useState<LocationData[]>(LOCATIONS);
   const mapLocations = locations.filter(loc => !loc.isArchive);
   const archiveLocations = locations.filter(loc => loc.isArchive);
@@ -88,7 +88,7 @@ export default function App() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
           >
-            <Cover onEnter={goToMap} onEnterTimeline={() => setView('timeline')} />
+            <Cover onEnter={goToMap} onEnterTimeline={() => setView('timeline')} onEnterAlbums={() => setView('singerAlbums')} />
           </motion.div>
         ) : view === 'timeline' ? (
           <motion.div
@@ -100,6 +100,16 @@ export default function App() {
           >
             <Timeline onBack={() => setView('map')} />
           </motion.div>
+        ) : view === 'singerAlbums' ? (
+          <motion.div
+            key="singerAlbums"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <SingerAlbums onBack={() => setView('map')} />
+          </motion.div>
         ) : (
           <motion.div
             key="map"
@@ -109,7 +119,7 @@ export default function App() {
             className="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth custom-scrollbar overflow-x-hidden"
           >
             {/* Navigation Buttons */}
-            <div className="fixed top-6 left-6 z-50 flex items-center gap-3">
+            <div className="fixed top-6 left-6 z-50 flex flex-wrap items-center gap-3">
               <button 
                 onClick={goToCover}
                 className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-white/60 hover:text-white"
@@ -120,7 +130,7 @@ export default function App() {
               
               <button 
                 onClick={() => setView('timeline')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95"
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
@@ -128,6 +138,14 @@ export default function App() {
                 </span>
                 <History size={16} className="group-hover:rotate-[-45deg] transition-transform text-cyan-300 group-hover:text-white" />
                 <span className="text-[11px] tracking-[0.2em] font-black uppercase">宇宙紀事 · Chronos</span>
+              </button>
+
+              <button 
+                onClick={() => setView('singerAlbums')}
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600/30 via-teal-600/20 to-cyan-600/30 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-emerald-500/40 hover:border-cyan-400/80 rounded-full transition-all text-emerald-300 hover:text-white font-black group shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
+              >
+                <Disc size={16} className="group-hover:rotate-180 transition-transform duration-500 text-emerald-300 group-hover:text-white" />
+                <span className="text-[11px] tracking-[0.2em] font-black uppercase">歌手專輯 · Spotify</span>
               </button>
             </div>
 

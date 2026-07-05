@@ -43,6 +43,135 @@ export interface TimelineEvent {
   tracks?: string[]; // The main line tracks this event belongs to (enables overlaps)
 }
 
+export interface Singer {
+  id: string;
+  name: string;
+  nameEn?: string;
+  avatarUrl?: string;
+  description?: string;
+  order: number;
+}
+
+export interface Album {
+  id: string;
+  singerId: string;
+  title: string;
+  coverImage: string;
+  spotifyEmbedUrl: string;
+  releaseDate?: string;
+  description?: string;
+  order: number;
+}
+
+export const DEFAULT_SINGERS: Singer[] = [
+  {
+    id: 'singer-paper',
+    name: '紙箱精靈',
+    nameEn: 'Paper Elf',
+    avatarUrl: 'characters/paper-world.png',
+    description: '來自「紙箱天地」的純真守護者。輕快、童趣、無拘無束的旋律在此誕生。',
+    order: 0
+  },
+  {
+    id: 'singer-sealed',
+    name: '紅瞳守護者',
+    nameEn: 'Red-eyed Guardian',
+    avatarUrl: 'characters/sealed-realm.png',
+    description: '鎮守「電子江湖」的古老紅瞳守護者。旋律奇詭、神祕，帶有濃厚東方異色。',
+    order: 1
+  },
+  {
+    id: 'singer-utopia',
+    name: '機械歌姬',
+    nameEn: 'Mecha Diva',
+    avatarUrl: 'characters/pure-utopia.png',
+    description: '誕生於「純白烏托邦」霓虹深處的虛擬歌姬。穿越冰冷科技與人類情感的界線。',
+    order: 2
+  },
+  {
+    id: 'singer-cyber',
+    name: '霓虹 DJ',
+    nameEn: 'Neon DJ',
+    avatarUrl: 'characters/cyber-island.png',
+    description: '「電音遊樂園」的派對主宰，手握無限電音節拍。EDM、Future Bass、Synthwave 掌控者。',
+    order: 3
+  },
+  {
+    id: 'singer-rock',
+    name: '叢林貝斯手',
+    nameEn: 'Jungle Bassist',
+    avatarUrl: 'characters/rock-island.png',
+    description: '「搖滾叢林」深處的狂野低音主宰。用撕裂與不羈的重音節奏呼喊自由。',
+    order: 4
+  },
+  {
+    id: 'singer-bar',
+    name: '曼陀林詩人',
+    nameEn: 'Mandolin Bard',
+    avatarUrl: 'characters/bar-isle.png',
+    description: '「吟遊酒館」角落中手撫舊琴、訴說故事的旅人。旋律裡盛滿了爵士、靈魂與藍調。',
+    order: 5
+  },
+  {
+    id: 'singer-tree',
+    name: '數據精靈',
+    nameEn: 'Data Sprite',
+    avatarUrl: 'characters/data-tree.png',
+    description: '「數據世界之樹」中心的智慧體。連結所有音軌與節奏，代表所有旋律的起源。',
+    order: 6
+  },
+  {
+    id: 'singer-headphone',
+    name: '夢境少年',
+    nameEn: 'Dream Boy',
+    avatarUrl: 'characters/headphone-isle.png',
+    description: '「耳機之間」抱著熊與夢境共眠的溫柔少年。在 Lo-Fi 與輕音樂中靜靜療癒心靈。',
+    order: 7
+  },
+  {
+    id: 'singer-piano',
+    name: '星河琴師',
+    nameEn: 'Galaxy Pianist',
+    avatarUrl: 'characters/piano-isle.png',
+    description: '在「鋼琴島」流淌出整條璀璨星河的星光琴師。善於彈奏古典與抒情敘事。',
+    order: 8
+  },
+  {
+    id: 'singer-hyakki',
+    name: '妖狐道士',
+    nameEn: 'Fox Priest',
+    avatarUrl: 'characters/hyakki-yakou.png',
+    description: '「百鬼夜曲」月夜之下、紅燈籠旁的妖狐道士。演繹出妖媚、神秘與祭典般的旋律。',
+    order: 9
+  },
+  {
+    id: 'singer-sanzu',
+    name: '渡川少女',
+    nameEn: 'Styx Maiden',
+    avatarUrl: 'characters/sanzu-river.png',
+    description: '靜臥在「三途川」彼岸花海與扁舟之上的少女。訴說著縹緲、哀愁與思念的東方古風。',
+    order: 10
+  },
+  {
+    id: 'singer-broken',
+    name: '節拍駭客',
+    nameEn: 'Beat Hacker',
+    avatarUrl: 'characters/broken-track.png',
+    description: '穿梭在「壞軌區」街頭主宰系統節奏的駭客。釋放電子搖滾與嘻哈的爆裂能量。',
+    order: 11
+  },
+  {
+    id: 'singer-mirror',
+    name: '鏡像之影',
+    nameEn: 'Mirror Shadow',
+    avatarUrl: 'characters/mirror-void.png',
+    description: '「鏡中虛空」深處的鏡面神祕倒影。用極具張力的歌劇式鋼琴旋律直擊靈魂深處。',
+    order: 12
+  }
+];
+
+export const DEFAULT_ALBUMS: Album[] = [];
+
 export const LOCATIONS: LocationData[] = [
   {
     id: 'paper-world',

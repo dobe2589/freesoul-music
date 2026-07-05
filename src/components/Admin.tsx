@@ -3,8 +3,9 @@ import { auth, db, googleProvider, handleFirestoreError, OperationType, getDirec
 import { signInWithPopup, onAuthStateChanged, User, signOut } from 'firebase/auth';
 import { doc, getDoc, setDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { motion } from 'motion/react';
-import { LOCATIONS, LocationData, TimelineEvent, MainLine } from '../constants';
-import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2 } from 'lucide-react';
+import { LOCATIONS, LocationData, TimelineEvent, MainLine, Singer, Album, DEFAULT_SINGERS, DEFAULT_ALBUMS } from '../constants';
+import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2, Disc } from 'lucide-react';
+import { getSpotifyEmbedUrl } from './SingerAlbums';
 
 const ADMIN_EMAIL = "dobe2589@gmail.com";
 
@@ -32,7 +33,12 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   // Timeline Data
   const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([]);
   const [mainLines, setMainLines] = useState<MainLine[]>([]);
-  const [activeTab, setActiveTab] = useState<'locations' | 'timeline'>('locations');
+  const [activeTab, setActiveTab] = useState<'locations' | 'timeline' | 'albums'>('locations');
+
+  // Singers & Albums Data
+  const [adminSingers, setAdminSingers] = useState<Singer[]>([]);
+  const [adminAlbums, setAdminAlbums] = useState<Album[]>([]);
+  const [fetchingSpotifyId, setFetchingSpotifyId] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => {
@@ -84,8 +90,228 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         const fetched = timelineSnap.docs.map(d => ({ ...d.data(), id: d.id } as TimelineEvent));
         setTimelineEvents(fetched.sort((a, b) => a.order - b.order));
       }
+
+      // Fetch Singers
+      const singersSnap = await getDocs(collection(db, 'singers'));
+      if (singersSnap.empty) {
+        setAdminSingers(DEFAULT_SINGERS.map(s => ({ ...s })));
+      } else {
+        const fetched = singersSnap.docs.map(d => ({ ...d.data(), id: d.id } as Singer));
+        setAdminSingers(fetched.sort((a, b) => a.order - b.order));
+      }
+
+      // Fetch Albums
+      const albumsSnap = await getDocs(collection(db, 'albums'));
+      if (albumsSnap.empty) {
+        setAdminAlbums(DEFAULT_ALBUMS.map(a => ({ ...a })));
+      } else {
+        const fetched = albumsSnap.docs.map(d => ({ ...d.data(), id: d.id } as Album));
+        setAdminAlbums(fetched.sort((a, b) => a.order - b.order));
+      }
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  const addSinger = () => {
+    const newId = `singer-${Date.now()}`;
+    const newSinger: Singer = {
+      id: newId,
+      name: "新歌手名稱",
+      nameEn: "New Singer",
+      avatarUrl: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop",
+      description: "描述這個歌手...",
+      order: adminSingers.length > 0 ? Math.max(...adminSingers.map(s => s.order)) + 1 : 0
+    };
+    setAdminSingers([...adminSingers, newSinger]);
+  };
+
+  const handleSaveSinger = async (singer: Singer) => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      const cleanData = JSON.parse(JSON.stringify(singer));
+      await setDoc(doc(db, 'singers', singer.id), cleanData);
+      setFeedback({ msg: `歌手「${singer.name}」已儲存！`, type: 'success' });
+    } catch (e: any) {
+      console.error('Singer save error:', e);
+      setFeedback({ msg: `儲存失敗！${e.message}`, type: 'error' });
+      handleFirestoreError(e, OperationType.WRITE, `singers/${singer.id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const [deletingSingerId, setDeletingSingerId] = useState<string | null>(null);
+  const handleDeleteSinger = async (id: string, name: string) => {
+    if (!user) return;
+    if (deletingSingerId !== id) {
+      setDeletingSingerId(id);
+      setTimeout(() => setDeletingSingerId(prev => prev === id ? null : prev), 3000);
+      return;
+    }
+    setSaving(true);
+    try {
+      await deleteDoc(doc(db, 'singers', id));
+      setAdminSingers(prev => prev.filter(s => s.id !== id));
+      setFeedback({ msg: `已移除歌手「${name}」`, type: 'success' });
+      setDeletingSingerId(null);
+    } catch (e: any) {
+      console.error('Singer delete error:', e);
+      setFeedback({ msg: `刪除失敗！${e.message}`, type: 'error' });
+      handleFirestoreError(e, OperationType.DELETE, `singers/${id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const addAlbum = () => {
+    const newId = `album-${Date.now()}`;
+    const defaultSingerId = adminSingers.length > 0 ? adminSingers[0].id : '';
+    const newAlbum: Album = {
+      id: newId,
+      singerId: defaultSingerId,
+      title: "新專輯名稱",
+      coverImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400&auto=format&fit=crop",
+      spotifyEmbedUrl: "",
+      releaseDate: new Date().toISOString().split('T')[0],
+      description: "說明此專輯的音樂背景...",
+      order: adminAlbums.length > 0 ? Math.max(...adminAlbums.map(a => a.order)) + 1 : 0
+    };
+    setAdminAlbums([...adminAlbums, newAlbum]);
+  };
+
+  const handleSaveAlbum = async (album: Album) => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      const formattedEmbedUrl = getSpotifyEmbedUrl(album.spotifyEmbedUrl);
+      const cleanData = {
+        ...JSON.parse(JSON.stringify(album)),
+        spotifyEmbedUrl: formattedEmbedUrl
+      };
+      await setDoc(doc(db, 'albums', album.id), cleanData);
+      
+      setAdminAlbums(prev => prev.map(a => a.id === album.id ? cleanData : a));
+      setFeedback({ msg: `專輯「${album.title}」已儲存！`, type: 'success' });
+    } catch (e: any) {
+      console.error('Album save error:', e);
+      setFeedback({ msg: `儲存失敗！${e.message}`, type: 'error' });
+      handleFirestoreError(e, OperationType.WRITE, `albums/${album.id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const [deletingAlbumId, setDeletingAlbumId] = useState<string | null>(null);
+  const handleDeleteAlbum = async (id: string, title: string) => {
+    if (!user) return;
+    if (deletingAlbumId !== id) {
+      setDeletingAlbumId(id);
+      setTimeout(() => setDeletingAlbumId(prev => prev === id ? null : prev), 3000);
+      return;
+    }
+    setSaving(true);
+    try {
+      await deleteDoc(doc(db, 'albums', id));
+      setAdminAlbums(prev => prev.filter(a => a.id !== id));
+      setFeedback({ msg: `已移除專輯「${title}」`, type: 'success' });
+      setDeletingAlbumId(null);
+    } catch (e: any) {
+      console.error('Album delete error:', e);
+      setFeedback({ msg: `刪除失敗！${e.message}`, type: 'error' });
+      handleFirestoreError(e, OperationType.DELETE, `albums/${id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSaveAllSingers = async () => {
+    if (!user) return;
+    setSaving(true);
+    try {
+       for (const singer of adminSingers) {
+         const cleanData = JSON.parse(JSON.stringify(singer));
+         await setDoc(doc(db, 'singers', singer.id), cleanData);
+       }
+       setFeedback({ msg: '所有歌手資料已成功儲存至雲端資料庫！', type: 'success' });
+    } catch (e: any) {
+       console.error('Save all singers error:', e);
+       setFeedback({ msg: `批次儲存失敗！${e.message}`, type: 'error' });
+    } finally {
+       setSaving(false);
+    }
+  };
+
+  const handleImportDefaultSingers = () => {
+    setAdminSingers(DEFAULT_SINGERS.map(s => ({ ...s })));
+    setFeedback({ msg: '已將 13 位音樂島預設歌手載入至表單！請點擊下方「儲存所有歌手」以同步至雲端資料庫。', type: 'success' });
+  };
+
+  const fetchSpotifyMetadata = async (albumId: string, spotifyUrl: string) => {
+    if (!spotifyUrl) {
+      setFeedback({ msg: '請先輸入 Spotify 專輯連結！', type: 'error' });
+      return;
+    }
+    setFetchingSpotifyId(albumId);
+    let url = spotifyUrl.trim();
+    if (url.includes('spotify.com/embed/')) {
+      url = url.replace('spotify.com/embed/', 'spotify.com/');
+    }
+    if (url.includes('?')) {
+      url = url.split('?')[0];
+    }
+    try {
+      const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`);
+      if (res.ok) {
+        const data = await res.json();
+        const next = [...adminAlbums];
+        const idx = next.findIndex(a => a.id === albumId);
+        if (idx !== -1) {
+          if (data.thumbnail_url) {
+            next[idx].coverImage = data.thumbnail_url;
+          }
+          if (data.title && (!next[idx].title || next[idx].title === '新專輯名稱' || next[idx].title === '新專輯')) {
+            next[idx].title = data.title;
+          }
+          setAdminAlbums(next);
+          setFeedback({ msg: '成功從 Spotify 自動抓取封面與資訊！', type: 'success' });
+        }
+      } else {
+        setFeedback({ msg: '無法獲取此 Spotify 連結的資訊，請檢查網址是否正確。', type: 'error' });
+      }
+    } catch (e: any) {
+      console.error('Fetch spotify oembed error:', e);
+      setFeedback({ msg: `抓取失敗：${e.message || '網路錯誤'}`, type: 'error' });
+    } finally {
+      setFetchingSpotifyId(null);
+    }
+  };
+
+  const handleSaveAllAlbums = async () => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      for (const album of adminAlbums) {
+        const formattedEmbedUrl = getSpotifyEmbedUrl(album.spotifyEmbedUrl);
+        const cleanData = {
+          ...JSON.parse(JSON.stringify(album)),
+          spotifyEmbedUrl: formattedEmbedUrl
+        };
+        await setDoc(doc(db, 'albums', album.id), cleanData);
+      }
+      // Sync local state URLs
+      const updatedAlbums = adminAlbums.map(album => ({
+        ...album,
+        spotifyEmbedUrl: getSpotifyEmbedUrl(album.spotifyEmbedUrl)
+      }));
+      setAdminAlbums(updatedAlbums);
+      setFeedback({ msg: '所有專輯資料已成功儲存至雲端資料庫！', type: 'success' });
+    } catch (e: any) {
+      console.error('Save all albums error:', e);
+      setFeedback({ msg: `批次儲存失敗！${e.message}`, type: 'error' });
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -426,6 +652,14 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             }`}
           >
             宇宙紀事時間軌
+          </button>
+          <button 
+            onClick={() => setActiveTab('albums')}
+            className={`flex-1 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all border ${
+              activeTab === 'albums' ? 'bg-cyan-400 text-black border-cyan-400' : 'bg-white/5 text-white/40 border-white/5 hover:bg-white/10'
+            }`}
+          >
+            歌手與專輯管理
           </button>
         </div>
 
@@ -955,7 +1189,7 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           </section>
         </div>
       </>
-    ) : (
+    ) : activeTab === 'timeline' ? (
       /* Timeline Management Section */
       <section className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
              <div className="flex items-center justify-between border-l-4 border-purple-500 pl-4">
@@ -1288,6 +1522,297 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                   <p className="text-white/20 text-xs italic uppercase tracking-[0.3em]">尚未建立任何敘事事件</p>
                 </div>
               )}
+            </div>
+          </section>
+        ) : null}
+
+        {activeTab === 'albums' && (
+          <section className="space-y-16 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            {/* Singers Administration */}
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-cyan-400 pl-4">
+                <div>
+                  <h2 className="text-2xl font-black uppercase italic tracking-widest text-white">歌手管理 (Singers)</h2>
+                  <p className="text-cyan-400 text-[10px] uppercase font-bold tracking-widest">Artist Profiles</p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <button 
+                    onClick={handleImportDefaultSingers}
+                    className="px-5 py-2 border border-cyan-400/50 hover:border-cyan-400 text-cyan-300 hover:text-cyan-200 font-black text-xs tracking-widest uppercase rounded-full hover:scale-105 transition-transform cursor-pointer"
+                  >
+                    匯入 13 位預設歌手
+                  </button>
+                  <button 
+                    onClick={handleSaveAllSingers}
+                    disabled={saving}
+                    className="px-6 py-2 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-black font-black text-xs tracking-widest uppercase rounded-full hover:scale-105 transition-transform cursor-pointer shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                  >
+                    {saving ? '儲存中...' : '儲存所有歌手'}
+                  </button>
+                  <button 
+                    onClick={addSinger}
+                    className="px-6 py-2 bg-white/10 hover:bg-white/20 text-white font-black text-xs tracking-widest uppercase rounded-full hover:scale-105 transition-transform cursor-pointer"
+                  >
+                    + 新增歌手
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6">
+                {adminSingers.map((singer, idx) => (
+                  <div key={singer.id} className="glass p-6 rounded-3xl border border-white/5 relative group">
+                    <button 
+                      onClick={() => handleDeleteSinger(singer.id, singer.name)}
+                      className="absolute top-4 right-4 p-2 text-white/20 hover:text-red-500 transition-colors cursor-pointer"
+                      title="刪除歌手"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+
+                    {deletingSingerId === singer.id && (
+                      <div className="absolute inset-0 bg-black/95 rounded-3xl flex items-center justify-center z-10 p-4">
+                        <div className="text-center">
+                          <p className="text-red-400 font-bold text-xs mb-3">確定要從音樂宇宙移除這名歌手嗎？</p>
+                          <div className="flex justify-center gap-3">
+                            <button onClick={() => handleDeleteSinger(singer.id, singer.name)} className="px-4 py-1.5 bg-red-600 text-white rounded text-[10px] font-bold">確定刪除</button>
+                            <button onClick={() => setDeletingSingerId(null)} className="px-4 py-1.5 bg-white/10 text-white rounded text-[10px] font-bold">取消</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">歌手名稱</label>
+                          <input type="text" value={singer.name} onChange={e => {
+                            const next = [...adminSingers];
+                            next[idx].name = e.target.value;
+                            setAdminSingers(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-sans" />
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">英文名稱 / 藝名拼音</label>
+                          <input type="text" value={singer.nameEn || ''} onChange={e => {
+                            const next = [...adminSingers];
+                            next[idx].nameEn = e.target.value;
+                            setAdminSingers(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-sans" />
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">大頭貼 / 代表圖 URL</label>
+                          <input type="text" value={singer.avatarUrl || ''} onChange={e => {
+                            const next = [...adminSingers];
+                            next[idx].avatarUrl = e.target.value;
+                            setAdminSingers(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono" />
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">歌手介紹</label>
+                          <textarea value={singer.description || ''} onChange={e => {
+                            const next = [...adminSingers];
+                            next[idx].description = e.target.value;
+                            setAdminSingers(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs h-24 resize-none font-sans" />
+                        </div>
+
+                        <div className="flex justify-between items-center pt-2">
+                          <div className="flex items-center gap-2">
+                            <label className="text-[10px] text-white/30">排序</label>
+                            <input type="number" value={singer.order} onChange={e => {
+                              const next = [...adminSingers];
+                              next[idx].order = Number(e.target.value);
+                              setAdminSingers(next);
+                            }} className="w-16 bg-white/5 border border-white/10 rounded p-1 text-xs" />
+                          </div>
+
+                          <button 
+                            onClick={() => handleSaveSinger(singer)}
+                            disabled={saving}
+                            className="px-6 py-2 bg-cyan-400 text-black text-[10px] font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all cursor-pointer"
+                          >
+                            {saving ? 'Saving...' : '儲存歌手'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {adminSingers.length === 0 && (
+                  <div className="py-12 border-2 border-dashed border-white/5 rounded-3xl flex flex-col items-center justify-center gap-4 text-white/10">
+                    <Music size={32} />
+                    <p className="text-xs uppercase tracking-widest font-black italic">尚未建立任何歌手</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Albums Administration */}
+            <div className="space-y-6 pt-8 border-t border-white/5">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-l-4 border-purple-500 pl-4">
+                <div>
+                  <h2 className="text-2xl font-black uppercase italic tracking-widest text-white">專輯管理 (Albums)</h2>
+                  <p className="text-purple-400 text-[10px] uppercase font-bold tracking-widest">Spotify Album Connections</p>
+                </div>
+                <div className="flex gap-3">
+                  <button 
+                    onClick={handleSaveAllAlbums}
+                    disabled={saving}
+                    className="px-6 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-400 hover:to-pink-400 text-white font-black text-xs tracking-widest uppercase rounded-full hover:scale-105 transition-transform cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+                  >
+                    {saving ? '儲存中...' : '儲存所有專輯'}
+                  </button>
+                  <button 
+                    onClick={addAlbum}
+                    className="px-6 py-2 bg-white/10 hover:bg-white/20 text-white font-black text-xs tracking-widest uppercase rounded-full hover:scale-105 transition-transform cursor-pointer"
+                  >
+                    + 新增專輯
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6">
+                {adminAlbums.map((album, idx) => (
+                  <div key={album.id} className="glass p-6 rounded-3xl border border-white/5 relative group">
+                    <button 
+                      onClick={() => handleDeleteAlbum(album.id, album.title)}
+                      className="absolute top-4 right-4 p-2 text-white/20 hover:text-red-500 transition-colors cursor-pointer"
+                      title="刪除專輯"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+
+                    {deletingAlbumId === album.id && (
+                      <div className="absolute inset-0 bg-black/95 rounded-3xl flex items-center justify-center z-10 p-4">
+                        <div className="text-center">
+                          <p className="text-red-400 font-bold text-xs mb-3">確定要從音樂宇宙移除這張專輯嗎？</p>
+                          <div className="flex justify-center gap-3">
+                            <button onClick={() => handleDeleteAlbum(album.id, album.title)} className="px-4 py-1.5 bg-red-600 text-white rounded text-[10px] font-bold">確定刪除</button>
+                            <button onClick={() => setDeletingAlbumId(null)} className="px-4 py-1.5 bg-white/10 text-white rounded text-[10px] font-bold">取消</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">專輯名稱</label>
+                          <input type="text" value={album.title} onChange={e => {
+                            const next = [...adminAlbums];
+                            next[idx].title = e.target.value;
+                            setAdminAlbums(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-sans" />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] text-white/30 uppercase mb-2">隸屬歌手</label>
+                            <select 
+                              value={album.singerId} 
+                              onChange={e => {
+                                const next = [...adminAlbums];
+                                next[idx].singerId = e.target.value;
+                                setAdminAlbums(next);
+                              }} 
+                              className="w-full bg-[#111122] text-white border border-white/10 rounded-lg p-2 text-xs outline-none"
+                            >
+                              <option value="">選擇歌手...</option>
+                              {adminSingers.map(s => (
+                                <option key={s.id} value={s.id}>{s.name}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] text-white/30 uppercase mb-2">發行日期 (YYYY-MM-DD)</label>
+                            <input type="text" value={album.releaseDate || ''} onChange={e => {
+                              const next = [...adminAlbums];
+                              next[idx].releaseDate = e.target.value;
+                              setAdminAlbums(next);
+                            }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono" placeholder="e.g. 2026-07-05" />
+                          </div>
+                        </div>
+
+                         <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">Spotify 專輯連結 / 嵌入碼</label>
+                          <div className="flex gap-2">
+                            <input type="text" value={album.spotifyEmbedUrl} onChange={e => {
+                              const next = [...adminAlbums];
+                              next[idx].spotifyEmbedUrl = e.target.value;
+                              setAdminAlbums(next);
+                            }} className="flex-1 bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono text-cyan-300 outline-none focus:border-cyan-500/50" placeholder="e.g. https://open.spotify.com/album/2KHaq9Wfeq..." />
+                            <button 
+                              type="button"
+                              onClick={() => fetchSpotifyMetadata(album.id, album.spotifyEmbedUrl)}
+                              disabled={fetchingSpotifyId === album.id}
+                              className="px-4 bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-500/30 text-cyan-300 rounded-lg text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all duration-300 cursor-pointer active:scale-95 disabled:opacity-50"
+                            >
+                              {fetchingSpotifyId === album.id ? '獲取中...' : '自動獲取'}
+                            </button>
+                          </div>
+                          <p className="text-[8px] text-white/30 mt-1.5 flex items-center gap-1">
+                            <span className="w-1 h-1 rounded-full bg-cyan-400 animate-pulse"></span>
+                            輸入連結後點擊「自動獲取」可直接同步真實 Spotify 封面圖與專輯標題！
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">封面圖片 URL</label>
+                          <input type="text" value={album.coverImage} onChange={e => {
+                            const next = [...adminAlbums];
+                            next[idx].coverImage = e.target.value;
+                            setAdminAlbums(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono" />
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] text-white/30 uppercase mb-2">專輯描述 / 備註</label>
+                          <textarea value={album.description || ''} onChange={e => {
+                            const next = [...adminAlbums];
+                            next[idx].description = e.target.value;
+                            setAdminAlbums(next);
+                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs h-16 resize-none font-sans" />
+                        </div>
+
+                        <div className="flex justify-between items-center pt-2">
+                          <div className="flex items-center gap-2">
+                            <label className="text-[10px] text-white/30">排序</label>
+                            <input type="number" value={album.order} onChange={e => {
+                              const next = [...adminAlbums];
+                              next[idx].order = Number(e.target.value);
+                              setAdminAlbums(next);
+                            }} className="w-16 bg-white/5 border border-white/10 rounded p-1 text-xs" />
+                          </div>
+
+                          <button 
+                            onClick={() => handleSaveAlbum(album)}
+                            disabled={saving}
+                            className="px-6 py-2 bg-purple-500 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all cursor-pointer"
+                          >
+                            {saving ? 'Saving...' : '儲存專輯'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {adminAlbums.length === 0 && (
+                  <div className="py-12 border-2 border-dashed border-white/5 rounded-3xl flex flex-col items-center justify-center gap-4 text-white/10">
+                    <Disc size={32} />
+                    <p className="text-xs uppercase tracking-widest font-black italic">尚未建立任何專輯</p>
+                  </div>
+                )}
+              </div>
             </div>
           </section>
         )}
