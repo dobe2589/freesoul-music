@@ -17,6 +17,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
   const [selectedCharacter, setSelectedCharacter] = useState<LocationData | null>(null);
   const [locations, setLocations] = useState<LocationData[]>(LOCATIONS);
   const [bgUrl, setBgUrl] = useState('https://images.unsplash.com/photo-1612975526661-74d4b17f5255?q=80&w=2070&auto=format&fit=crop');
+  const [logoUrl, setLogoUrl] = useState<string>('https://images4.imagebam.com/66/ac/4b/ME1CNC1B_o.png');
   const [socials, setSocials] = useState<{ name: string; url: string }[]>([
     { name: 'YouTube', url: 'https://www.youtube.com/channel/UCvRcnkwJ47y3yLlxEEqXCZQ?sub_confirmation=1' },
     { name: 'Apple Music', url: 'https://music.apple.com/tw/artist/freesoul-music/1765920948' },
@@ -42,6 +43,9 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
         const data = doc.data();
         if (data.coverBackgroundUrl) {
           setBgUrl(getDirectImageUrl(data.coverBackgroundUrl));
+        }
+        if (data.coverLogoUrl) {
+          setLogoUrl(getDirectImageUrl(data.coverLogoUrl));
         }
         if (data.socialLinks && data.socialLinks.length > 0) {
           setSocials(data.socialLinks);
@@ -86,15 +90,25 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
       
       {/* Top Right Logo */}
       <div className="fixed top-8 right-8 md:top-12 md:right-12 z-50 pointer-events-none">
-        <motion.img
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          src="https://images4.imagebam.com/66/ac/4b/ME1CNC1B_o.png"
-          alt="FREESOUL LOGO"
-          className="w-32 md:w-48 h-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-          referrerPolicy="no-referrer"
-        />
+        {logoUrl ? (
+          <motion.img
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            src={getDirectImageUrl(logoUrl)}
+            alt="FREESOUL LOGO"
+            className="w-32 md:w-48 h-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
+        ) : (
+          <div className="text-right">
+            <span className="text-xs tracking-[0.4em] font-black uppercase text-white/40 block">FreeSoul</span>
+            <span className="text-xl font-black italic tracking-tighter text-white">MUSIC</span>
+          </div>
+        )}
       </div>
 
       {/* Floating Space-Time Vortex to Timeline */}
@@ -386,6 +400,9 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                     <img 
                       src={getDirectImageUrl(loc.coverImage || loc.character.image)}
                       alt={loc.name}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.opacity = '0';
+                      }}
                       className={`absolute inset-0 w-full h-full object-cover object-[center_15%] transition-all duration-700
                         ${isActive ? 'opacity-100 grayscale-0 scale-105' : 'opacity-40 grayscale scale-100'}
                       `}
@@ -457,6 +474,9 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                   <img 
                     src={getDirectImageUrl(selectedCharacter.coverImage || selectedCharacter.character.image)} 
                     alt={selectedCharacter.characterName || selectedCharacter.name} 
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.opacity = '0';
+                    }}
                     className="w-full h-full object-cover"
                   />
                 )}

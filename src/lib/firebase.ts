@@ -72,7 +72,7 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
  */
 export function getDirectImageUrl(url: string): string {
   if (!url) return '';
-  if (url.startsWith('/')) return url; // 本地路徑
+  if (url.startsWith('/') || url.startsWith('data:') || url.startsWith('blob:')) return url; // 本地路徑或 Base64 / Blob
   
   // Google Drive 轉換
   const gdRegex = /\/file\/d\/([a-zA-Z0-9_-]+)\//;

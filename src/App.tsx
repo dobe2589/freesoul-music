@@ -23,6 +23,7 @@ export default function App() {
   const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
   const [hoveredLocationId, setHoveredLocationId] = useState<string | null>(null);
   const [mapBg, setMapBg] = useState('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+  const [archiveCover, setArchiveCover] = useState<string>('https://images4.imagebam.com/81/69/51/ME1CNTXK_o.png');
 
   useEffect(() => {
     // Check hash for direct access
@@ -52,6 +53,9 @@ export default function App() {
         const data = snap.data();
         if (data.mapBackgroundUrl) {
           setMapBg(getDirectImageUrl(data.mapBackgroundUrl));
+        }
+        if (data.archiveCoverImage) {
+          setArchiveCover(getDirectImageUrl(data.archiveCoverImage));
         }
       }
     });
@@ -314,9 +318,12 @@ export default function App() {
                     <motion.img 
                       animate={{ y: [0, -20, 0] }}
                       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                      src="https://images4.imagebam.com/81/69/51/ME1CNTXK_o.png" 
+                      src={getDirectImageUrl(archiveCover)} 
                       alt="Archive Building"
-                      className="w-80 md:w-[600px] relative z-10"
+                      className="w-80 md:w-[600px] relative z-10 max-h-[420px] object-contain"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.opacity = '0';
+                      }}
                     />
                   </div>
                   <div className="space-y-6">

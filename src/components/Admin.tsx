@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { LOCATIONS, LocationData, TimelineEvent, MainLine, Singer, Album, DEFAULT_SINGERS, DEFAULT_ALBUMS } from '../constants';
 import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2, Disc } from 'lucide-react';
 import { getSpotifyEmbedUrl } from './SingerAlbums';
+import { ImageUploadInput } from './ImageUploadInput';
 
 const ADMIN_EMAIL = "dobe2589@gmail.com";
 
@@ -25,6 +26,8 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   // Settings
   const [coverBg, setCoverBg] = useState('');
   const [mapBg, setMapBg] = useState('');
+  const [archiveCoverImage, setArchiveCoverImage] = useState('');
+  const [coverLogoUrl, setCoverLogoUrl] = useState('');
   const [socialLinks, setSocialLinks] = useState<{name: string, url: string}[]>([]);
   
   // Locations Data (shadowing constants for local editing)
@@ -59,6 +62,8 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         const data = settingsDoc.data();
         setCoverBg(data.coverBackgroundUrl || '');
         setMapBg(data.mapBackgroundUrl || '');
+        setArchiveCoverImage(data.archiveCoverImage || '');
+        setCoverLogoUrl(data.coverLogoUrl || '');
         setSocialLinks(data.socialLinks || []);
       }
 
@@ -330,9 +335,11 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       await setDoc(doc(db, 'config', 'general'), { 
         coverBackgroundUrl: coverBg,
         mapBackgroundUrl: mapBg,
+        archiveCoverImage: archiveCoverImage,
+        coverLogoUrl: coverLogoUrl,
         socialLinks: socialLinks.filter(l => l.name && l.url) // Clean empty ones
       });
-      alert('全域設定儲存成功！');
+      setFeedback({ msg: '全域設定與封面已儲存成功！', type: 'success' });
     } catch (e) {
       handleFirestoreError(e, OperationType.WRITE, 'config/general');
     } finally {
@@ -669,14 +676,38 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         <section className="mb-16">
           <div className="glass p-6 rounded-2xl space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-[9px] uppercase tracking-widest text-white/40 mb-2 font-bold">封面背景 (URL)</label>
-                <input type="text" value={coverBg} onChange={e => setCoverBg(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs outline-none" />
-              </div>
-              <div>
-                <label className="block text-[9px] uppercase tracking-widest text-white/40 mb-2 font-bold">地圖背景 (URL)</label>
-                <input type="text" value={mapBg} onChange={e => setMapBg(e.target.value)} className="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-xs outline-none" />
-              </div>
+              <ImageUploadInput
+                label="首頁封面背景大圖"
+                recommendedSize="建議 1920x1080px (橫幅背景圖)"
+                value={coverBg}
+                onChange={setCoverBg}
+                maxDimension={1600}
+                placeholder="點擊或拖曳上傳封面背景圖片..."
+              />
+              <ImageUploadInput
+                label="地圖背景星空底圖"
+                recommendedSize="建議 2560x1440px (高解析度星空底圖)"
+                value={mapBg}
+                onChange={setMapBg}
+                maxDimension={1920}
+                placeholder="點擊或拖曳上傳地圖背景圖片..."
+              />
+              <ImageUploadInput
+                label="舊音軌存放區 · 主視覺封面建築物"
+                recommendedSize="建議 1200x800px 或去背 PNG 建築立繪"
+                value={archiveCoverImage}
+                onChange={setArchiveCoverImage}
+                maxDimension={1400}
+                placeholder="點擊或拖曳上傳舊音軌存放區主視覺封面建築..."
+              />
+              <ImageUploadInput
+                label="首頁右上角 FreeSoul LOGO 標誌"
+                recommendedSize="建議透明 PNG 橫幅或徽章圖標"
+                value={coverLogoUrl}
+                onChange={setCoverLogoUrl}
+                maxDimension={800}
+                placeholder="點擊或拖曳上傳右上角品牌 LOGO..."
+              />
             </div>
 
             <div className="pt-4 border-t border-white/5">
@@ -971,22 +1002,52 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-[10px] text-white/30 uppercase mb-2">封面地景 URL</label>
-                            <input type="text" value={loc.sceneImage || ''} onChange={e => {
-                              const next = [...localLocations];
-                              next[globalIdx].sceneImage = e.target.value;
-                              setLocalLocations(next);
-                            }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-[10px] font-mono" />
+                        <div className="pt-2 border-t border-white/5">
+                          <div className="mb-3">
+                            <span className="text-[10px] uppercase tracking-widest text-accent font-bold">島嶼與角色視覺圖片</span>
+                            <p className="text-[10px] text-white/40">可分別自訂首頁 Cover 底部斜條角色卡片、大地圖浮動角色以及島嶼背景地貌。</p>
                           </div>
-                          <div>
-                            <label className="block text-[10px] text-white/30 uppercase mb-2">角色立繪 URL</label>
-                            <input type="text" value={loc.character.image || ''} onChange={e => {
-                              const next = [...localLocations];
-                              next[globalIdx].character.image = e.target.value;
-                              setLocalLocations(next);
-                            }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-[10px] font-mono" />
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <ImageUploadInput
+                              label="1. 封面角色卡片圖 (首頁 Cover)"
+                              recommendedSize="展示於首頁進場底部斜條 (900x1200px)"
+                              value={loc.coverImage || ''}
+                              onChange={val => {
+                                const next = [...localLocations];
+                                next[globalIdx].coverImage = val;
+                                // If character.image is still empty, initialize it too
+                                if (!next[globalIdx].character.image) {
+                                  next[globalIdx].character.image = val;
+                                }
+                                setLocalLocations(next);
+                              }}
+                              maxDimension={1200}
+                              placeholder="點擊或拖曳上傳首頁封面角色大圖..."
+                            />
+                            <ImageUploadInput
+                              label="2. 地圖角色立繪 (大地圖浮動)"
+                              recommendedSize="建議去背透明 PNG (600x800px)"
+                              value={loc.character.image || ''}
+                              onChange={val => {
+                                const next = [...localLocations];
+                                next[globalIdx].character.image = val;
+                                setLocalLocations(next);
+                              }}
+                              maxDimension={900}
+                              placeholder="上傳地圖浮動角色立繪..."
+                            />
+                            <ImageUploadInput
+                              label="3. 島嶼封面地景 (彈窗背景)"
+                              recommendedSize="建議 800x600px 景觀圖片"
+                              value={loc.sceneImage || ''}
+                              onChange={val => {
+                                const next = [...localLocations];
+                                next[globalIdx].sceneImage = val;
+                                setLocalLocations(next);
+                              }}
+                              maxDimension={900}
+                              placeholder="上傳島嶼地貌地景圖片..."
+                            />
                           </div>
                         </div>
                       </div>
@@ -1062,6 +1123,37 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </button>
             </div>
 
+            {/* Archive Section Main Building Visual Cover */}
+            <div className="glass p-6 rounded-3xl border border-white/10 mb-8 space-y-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <Disc className="text-accent" size={18} />
+                    舊音軌存放區 · 主視覺封面建築物立繪
+                  </h3>
+                  <p className="text-[11px] text-white/50 mt-1">
+                    展示於使用者向下滾動進入「舊音軌存放區」時，標題正上方浮空漂浮的奇幻建築物主視覺圖片。
+                  </p>
+                </div>
+                <button
+                  disabled={saving}
+                  onClick={handleSaveSettings}
+                  className="px-5 py-2.5 bg-white text-black text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-accent transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-lg"
+                >
+                  <Save size={13} /> {saving ? 'SAVING...' : '儲存舊音軌主封面'}
+                </button>
+              </div>
+
+              <ImageUploadInput
+                label="舊音軌主視覺封面 / 建築物立繪"
+                recommendedSize="建議 1200x800px 或去背透明 PNG 奇幻建築主圖"
+                value={archiveCoverImage}
+                onChange={setArchiveCoverImage}
+                maxDimension={1600}
+                placeholder="點擊或拖曳上傳舊音軌存放區主視覺封面建築..."
+              />
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {archiveItems.map((loc) => {
                 const globalIdx = localLocations.findIndex(l => l.id === loc.id);
@@ -1097,14 +1189,18 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     </div>
 
                     <div className="space-y-4 flex-1">
-                      <div>
-                        <label className="block text-[9px] text-white/20 uppercase mb-1">封面圖片 URL</label>
-                        <input type="text" value={loc.sceneImage || ''} onChange={e => {
+                      <ImageUploadInput
+                        label="唱片封面圖片"
+                        recommendedSize="建議 600x600px 正方形"
+                        value={loc.sceneImage || ''}
+                        onChange={val => {
                           const next = [...localLocations];
-                          next[globalIdx].sceneImage = e.target.value;
+                          next[globalIdx].sceneImage = val;
                           setLocalLocations(next);
-                        }} className="w-full bg-white/5 border border-white/10 rounded p-2 text-[9px] font-mono" />
-                      </div>
+                        }}
+                        maxDimension={700}
+                        placeholder="上傳唱片封面圖片..."
+                      />
                       <div>
                         <label className="block text-[9px] text-white/20 uppercase mb-1">內容標題 (字卡大字)</label>
                         <input type="text" value={loc.characterName} onChange={e => {
@@ -1436,14 +1532,18 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                        </div>
 
                        <div className="space-y-4">
-                          <div>
-                             <label className="block text-[10px] text-white/30 uppercase mb-2">背景圖片 URL</label>
-                             <input type="text" value={event.image || ''} onChange={e => {
-                               const next = [...timelineEvents];
-                               next[idx].image = e.target.value;
-                               setTimelineEvents(next);
-                             }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-[10px] font-mono" />
-                          </div>
+                          <ImageUploadInput
+                            label="背景圖片 / 劇照"
+                            recommendedSize="建議 800x450px (16:9)"
+                            value={event.image || ''}
+                            onChange={val => {
+                              const next = [...timelineEvents];
+                              next[idx].image = val;
+                              setTimelineEvents(next);
+                            }}
+                            maxDimension={900}
+                            placeholder="上傳紀事背景圖片..."
+                          />
 
                           <div className="space-y-4 pt-4 border-t border-white/5">
                              <div className="flex items-center justify-between">
@@ -1601,14 +1701,18 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                           }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-sans" />
                         </div>
 
-                        <div>
-                          <label className="block text-[10px] text-white/30 uppercase mb-2">大頭貼 / 代表圖 URL</label>
-                          <input type="text" value={singer.avatarUrl || ''} onChange={e => {
+                        <ImageUploadInput
+                          label="大頭貼 / 代表圖"
+                          recommendedSize="建議 400x400px (正方形頭像)"
+                          value={singer.avatarUrl || ''}
+                          onChange={val => {
                             const next = [...adminSingers];
-                            next[idx].avatarUrl = e.target.value;
+                            next[idx].avatarUrl = val;
                             setAdminSingers(next);
-                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono" />
-                        </div>
+                          }}
+                          maxDimension={600}
+                          placeholder="點擊或拖曳上傳歌手大頭貼..."
+                        />
                       </div>
 
                       <div className="space-y-4">
@@ -1765,14 +1869,18 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       </div>
 
                       <div className="space-y-4">
-                        <div>
-                          <label className="block text-[10px] text-white/30 uppercase mb-2">封面圖片 URL</label>
-                          <input type="text" value={album.coverImage} onChange={e => {
+                        <ImageUploadInput
+                          label="專輯封面圖片"
+                          recommendedSize="建議 500x500px (或使用上方 Spotify 自動獲取)"
+                          value={album.coverImage || ''}
+                          onChange={val => {
                             const next = [...adminAlbums];
-                            next[idx].coverImage = e.target.value;
+                            next[idx].coverImage = val;
                             setAdminAlbums(next);
-                          }} className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-xs font-mono" />
-                        </div>
+                          }}
+                          maxDimension={700}
+                          placeholder="點擊上傳或使用 Spotify 自動獲取..."
+                        />
 
                         <div>
                           <label className="block text-[10px] text-white/30 uppercase mb-2">專輯描述 / 備註</label>

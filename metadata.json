@@ -2,5 +2,5 @@
   "name": "FreeSoul Music - Interactive Map",
   "description": "An interactive music universe map where clicking locations reveals characters and links to music playlists.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
