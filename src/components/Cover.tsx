@@ -1,29 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { LOCATIONS, LocationData } from '../constants';
-import { auth, db, getDirectImageUrl } from '../lib/firebase';
-import { doc, collection, onSnapshot } from 'firebase/firestore';
-import { X, ArrowRight, Youtube, Apple, Disc, Music, History } from 'lucide-react';
+import { LocationData } from '../constants';
+import { getDirectImageUrl } from '../lib/firebase';
+import { SiteConfig } from '../lib/useSiteData';
+import { X, ArrowRight, Youtube, Apple, Disc, Music, History, Gamepad2 } from 'lucide-react';
 
 interface CoverProps {
+  locations: LocationData[];
+  config: SiteConfig;
   onEnter: () => void;
   onEnterTimeline?: () => void;
   onEnterAlbums?: () => void;
+  onEnterGame?: () => void;
 }
 
-const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }) => {
+const DEFAULT_SOCIALS = [
+  { name: 'YouTube', url: 'https://www.youtube.com/channel/UCvRcnkwJ47y3yLlxEEqXCZQ?sub_confirmation=1' },
+  { name: 'Apple Music', url: 'https://music.apple.com/tw/artist/freesoul-music/1765920948' },
+  { name: 'Spotify', url: 'https://open.spotify.com/artist/6HUPlFIrpswTBROfWLNHMN' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@freesoul_music?is_from_webapp=1&sender_device=pc' },
+];
+
+const Cover: React.FC<CoverProps> = ({ locations, config, onEnter, onEnterTimeline, onEnterAlbums, onEnterGame }) => {
   const [hoveredPanel, setHoveredPanel] = useState<string | null>(null);
   const [cycleIndex, setCycleIndex] = useState(0);
   const [selectedCharacter, setSelectedCharacter] = useState<LocationData | null>(null);
-  const [locations, setLocations] = useState<LocationData[]>(LOCATIONS);
-  const [bgUrl, setBgUrl] = useState('https://images.unsplash.com/photo-1612975526661-74d4b17f5255?q=80&w=2070&auto=format&fit=crop');
-  const [logoUrl, setLogoUrl] = useState<string>('https://images4.imagebam.com/66/ac/4b/ME1CNC1B_o.png');
-  const [socials, setSocials] = useState<{ name: string; url: string }[]>([
-    { name: 'YouTube', url: 'https://www.youtube.com/channel/UCvRcnkwJ47y3yLlxEEqXCZQ?sub_confirmation=1' },
-    { name: 'Apple Music', url: 'https://music.apple.com/tw/artist/freesoul-music/1765920948' },
-    { name: 'Spotify', url: 'https://open.spotify.com/artist/6HUPlFIrpswTBROfWLNHMN' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@freesoul_music?is_from_webapp=1&sender_device=pc' },
-  ]);
+  const bgUrl = config.coverBackgroundUrl ? getDirectImageUrl(config.coverBackgroundUrl) : '';
+  const logoUrl = config.coverLogoUrl ? getDirectImageUrl(config.coverLogoUrl) : '';
+  const socials = config.socialLinks && config.socialLinks.length > 0 ? config.socialLinks : DEFAULT_SOCIALS;
 
   const getSocialIcon = (name: string) => {
     const n = name.toLowerCase();
@@ -34,70 +38,38 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
     return <ArrowRight size={18} />;
   };
 
-  const displayLocations = locations.filter(loc => !['pure-utopia', 'sealed-realm', 'hyakki-yakou'].includes(loc.id));
+  const displayLocations = locations.filter(loc => !loc.isArchive && !['pure-utopia', 'sealed-realm', 'hyakki-yakou'].includes(loc.id));
 
   useEffect(() => {
-    // Sync settings
-    const unsubSettings = onSnapshot(doc(db, 'config', 'general'), (doc) => {
-      if (doc.exists()) {
-        const data = doc.data();
-        if (data.coverBackgroundUrl) {
-          setBgUrl(getDirectImageUrl(data.coverBackgroundUrl));
-        }
-        if (data.coverLogoUrl) {
-          setLogoUrl(getDirectImageUrl(data.coverLogoUrl));
-        }
-        if (data.socialLinks && data.socialLinks.length > 0) {
-          setSocials(data.socialLinks);
-        }
-      }
-    });
-
-    // Sync locations
-    const unsubLocs = onSnapshot(collection(db, 'locations'), (snap) => {
-      if (!snap.empty) {
-        const fetched = snap.docs.map(d => d.data() as LocationData);
-        const merged = LOCATIONS.map(base => {
-          const remote = fetched.find(f => f.id === base.id);
-          return remote ? { ...base, ...remote } : { ...base };
-        });
-        setLocations(merged);
-      }
-    });
-
     // Auto-cycle for mobile/non-hovered states
+    if (hoveredPanel || displayLocations.length === 0) return;
     const cycleInterval = setInterval(() => {
-      if (!hoveredPanel) {
-        setCycleIndex(prev => (prev + 1) % displayLocations.length);
-      }
+      setCycleIndex(prev => (prev + 1) % displayLocations.length);
     }, 4500);
-
-    return () => {
-      unsubSettings();
-      unsubLocs();
-      clearInterval(cycleInterval);
-    };
+    return () => clearInterval(cycleInterval);
   }, [hoveredPanel, displayLocations.length]);
 
   return (
     <div id="cover-container" className="relative w-full h-screen overflow-hidden bg-black flex flex-col font-sans">
       {/* Background Section */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center opacity-80 scale-100 transition-all duration-1000"
-        style={{ backgroundImage: `url('${bgUrl}')` }}
-      />
+      {bgUrl && (
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center opacity-80 scale-100 transition-all duration-1000"
+          style={{ backgroundImage: `url('${bgUrl}')` }}
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/20 to-black/80 z-10" />
       
       {/* Top Right Logo */}
-      <div className="fixed top-8 right-8 md:top-12 md:right-12 z-50 pointer-events-none">
+      <div className="fixed top-6 right-5 md:top-12 md:right-12 z-50 pointer-events-none">
         {logoUrl ? (
           <motion.img
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            src={getDirectImageUrl(logoUrl)}
+            src={logoUrl}
             alt="FREESOUL LOGO"
-            className="w-32 md:w-48 h-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+            className="w-20 md:w-48 h-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]"
             referrerPolicy="no-referrer"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
@@ -326,7 +298,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
       )}
 
       {/* Top Brand Area */}
-      <div className="relative z-20 flex flex-col items-center pt-8 md:pt-20">
+      <div className="relative z-20 flex flex-col items-center pt-[124px] md:pt-20">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -335,7 +307,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
           <span className="text-white/40 tracking-[0.5em] text-[8px] md:text-sm uppercase mb-2">FreeSoul Music Presents</span>
           <div className="flex items-center gap-4 mb-6 md:mb-8">
              <div className="w-8 md:w-12 h-0.5 bg-white/20" />
-             <h1 className="text-3xl md:text-6xl font-bold tracking-tighter text-white drop-shadow-2xl">
+             <h1 className="text-[28px] md:text-6xl font-bold tracking-tighter text-white drop-shadow-2xl whitespace-nowrap">
                 SONIC <span className="text-ink-soft">UNIVERSE</span>
              </h1>
              <div className="w-8 md:w-12 h-0.5 bg-white/20" />
@@ -353,13 +325,23 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                <div className="absolute inset-0 bg-white/5 border border-white/10 group-hover:bg-white/10 group-hover:border-white/40 transition-all skew-x-[-15deg]" />
                <span className="relative z-10 text-white font-bold tracking-[0.4em] uppercase text-[10px] md:text-xs">Enter Music Studio</span>
             </button>
+            {onEnterGame && (
+              <button
+                onClick={onEnterGame}
+                className="group mt-3 md:mt-4 mx-auto flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/30 border border-amber-300/40 hover:border-amber-200 transition-all cursor-pointer"
+              >
+                <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-black">NEW</span>
+                <Gamepad2 size={14} className="text-amber-300" />
+                <span className="text-amber-100 font-bold tracking-[0.2em] text-[10px] md:text-xs">紙箱人X 遊戲開發中</span>
+              </button>
+            )}
           </motion.div>
         </motion.div>
       </div>
 
       {/* Interactive Panels Area - Occupying Lower Half */}
       <div className="relative z-20 flex-1 flex items-end justify-center px-0 overflow-hidden">
-        <div className="flex w-full h-[58vh] md:h-[60vh] translate-y-4">
+        <div className="flex w-full h-[52vh] md:h-[60vh] translate-y-4">
           {displayLocations.map((loc, index) => {
             const isActive = hoveredPanel === loc.id || (!hoveredPanel && displayLocations[cycleIndex]?.id === loc.id);
             
@@ -384,7 +366,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                   }
                 }}
                 className={`relative group cursor-pointer overflow-hidden transition-all duration-700 ease-in-out border-r border-white/5 last:border-0
-                  ${isActive ? 'flex-[6] md:flex-[8]' : 'flex-1'}
+                  ${isActive ? 'flex-[14] md:flex-[8]' : 'flex-1'}
                 `}
                 style={{
                   skewX: '-15deg',
@@ -425,7 +407,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                           initial={{ opacity: 0, x: 20 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 20 }}
-                          className="flex flex-col items-end max-w-[200px] md:max-w-[320px] text-right"
+                          className="flex flex-col items-end max-w-[150px] md:max-w-[320px] text-right"
                         >
                           <span className="text-accent text-[8px] md:text-[10px] uppercase tracking-widest mb-1 font-bold">{loc.nameEn || loc.id}</span>
                           <h3 className="text-white text-2xl md:text-4xl font-black tracking-tighter shadow-black drop-shadow-xl mb-2 md:mb-3 leading-none italic">{loc.characterName || loc.name}</h3>
@@ -440,7 +422,7 @@ const Cover: React.FC<CoverProps> = ({ onEnter, onEnterTimeline, onEnterAlbums }
                           
                           {/* Mobile Tap Indicator */}
                           <div className="mt-4 md:hidden flex items-center gap-2 px-3 py-1 bg-accent/20 border border-accent/30 rounded-full">
-                            <span className="text-accent text-[9px] font-bold uppercase tracking-wider">Tap again for profile</span>
+                            <span className="text-accent text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">Tap again for profile</span>
                           </div>
                         </motion.div>
                     )}

@@ -1,14 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="An interactive music universe map where clicking locations reveals characters and links to music playlists." />
-    <title>FreeSoul Music - Interactive Map</title>
+    <title>FreeSoul Music 音樂宇宙｜Sonic Universe</title>
+    <meta name="description" content="FreeSoul Music 的互動音樂宇宙地圖。探索紙箱天地、搖滾叢林、說書人酒館等島嶼，認識每位守護歌手，收聽 Spotify 專輯與 YouTube 作品。" />
+    <meta name="theme-color" content="#050510" />
+    <link rel="canonical" href="https://freesoul-music.vercel.app/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Share previews (Facebook, LINE, Discord, Threads, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeSoul Music" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://freesoul-music.vercel.app/" />
+    <meta property="og:title" content="FreeSoul Music 音樂宇宙｜Sonic Universe" />
+    <meta property="og:description" content="探索 FreeSoul Music 的互動音樂宇宙，認識每座島嶼的守護歌手，收聽最新作品。" />
+    <meta property="og:image" content="https://freesoul-music.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FreeSoul Music" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FreeSoul Music 音樂宇宙｜Sonic Universe" />
+    <meta name="twitter:description" content="探索 FreeSoul Music 的互動音樂宇宙，認識每座島嶼的守護歌手，收聽最新作品。" />
+    <meta name="twitter:image" content="https://freesoul-music.vercel.app/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "FreeSoul Music",
+        "url": "https://freesoul-music.vercel.app/",
+        "image": "https://freesoul-music.vercel.app/og-image.jpg",
+        "sameAs": [
+          "https://open.spotify.com/artist/6HUPlFIrpswTBROfWLNHMN",
+          "https://www.youtube.com/@Free-SoulMusic",
+          "https://music.apple.com/tw/artist/freesoul-music/1765920948",
+          "https://www.tiktok.com/@freesoul_music"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

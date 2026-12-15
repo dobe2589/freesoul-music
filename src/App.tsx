@@ -3,83 +3,78 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, memo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { LOCATIONS, LocationData } from './constants';
-import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History } from 'lucide-react';
+import { LocationData } from './constants';
+import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History, Gamepad2 } from 'lucide-react';
 import Cover from './components/Cover';
 import Admin from './components/Admin';
 import Timeline from './components/Timeline';
 import SingerAlbums from './components/SingerAlbums';
-import { db, getDirectImageUrl } from './lib/firebase';
-import { collection, onSnapshot, doc } from 'firebase/firestore';
+import GamePage from './components/GamePage';
+import { getDirectImageUrl } from './lib/firebase';
+import { useSiteData } from './lib/useSiteData';
+
+type View = 'cover' | 'map' | 'timeline' | 'singerAlbums' | 'game';
+
+// Each page has its own address, so the browser's back button works
+// and any page can be shared as a link.
+const VIEW_HASH: Record<View, string> = {
+  cover: '',
+  map: '#map',
+  timeline: '#timeline',
+  singerAlbums: '#albums',
+  game: '#game',
+};
+
+function viewFromHash(hash: string): View {
+  const match = (Object.keys(VIEW_HASH) as View[]).find(v => VIEW_HASH[v] && VIEW_HASH[v] === hash);
+  return match ?? 'cover';
+}
 
 export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
-  const [view, setView] = useState<'cover' | 'map' | 'timeline' | 'singerAlbums'>('cover');
-  const [locations, setLocations] = useState<LocationData[]>(LOCATIONS);
+  const [view, setView] = useState<View>(() => viewFromHash(window.location.hash));
+  const { locations, config, loaded } = useSiteData();
   const mapLocations = locations.filter(loc => !loc.isArchive);
   const archiveLocations = locations.filter(loc => loc.isArchive);
   const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
   const [hoveredLocationId, setHoveredLocationId] = useState<string | null>(null);
-  const [mapBg, setMapBg] = useState('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
-  const [archiveCover, setArchiveCover] = useState<string>('https://images4.imagebam.com/81/69/51/ME1CNTXK_o.png');
+  const mapBg = config.mapBackgroundUrl ? getDirectImageUrl(config.mapBackgroundUrl) : '';
+  const archiveCover = config.archiveCoverImage ? getDirectImageUrl(config.archiveCoverImage) : '';
 
   useEffect(() => {
-    // Check hash for direct access
-    if (window.location.hash === '#map') {
-      setView('map');
-    }
-    
-    // Real-time updates for locations from Firebase
-    const unsubLocs = onSnapshot(collection(db, 'locations'), (snap) => {
-      if (!snap.empty) {
-        const fetched = snap.docs.map(d => d.data() as LocationData);
-        
-        // Use fetched data as primary source
-        // Combine with any local defaults that might not be in DB yet
-        const remoteIds = new Set(fetched.map(f => f.id));
-        const missingFromRemote = LOCATIONS.filter(l => !remoteIds.has(l.id));
-        
-        const merged = [...fetched, ...missingFromRemote];
-        
-        // Sort if needed or just set
-        setLocations(merged);
-      }
-    });
-
-    const unsubSettings = onSnapshot(doc(db, 'config', 'general'), (snap) => {
-      if (snap.exists()) {
-        const data = snap.data();
-        if (data.mapBackgroundUrl) {
-          setMapBg(getDirectImageUrl(data.mapBackgroundUrl));
-        }
-        if (data.archiveCoverImage) {
-          setArchiveCover(getDirectImageUrl(data.archiveCoverImage));
-        }
-      }
-    });
-
+    const syncFromUrl = () => {
+      setView(viewFromHash(window.location.hash));
+      setSelectedLocation(null);
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
     return () => {
-      unsubLocs();
-      unsubSettings();
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
     };
   }, []);
+
+  const navigate = (next: View) => {
+    if (next === view) return;
+    const url = VIEW_HASH[next] || window.location.pathname + window.location.search;
+    window.history.pushState(null, '', url);
+    setView(next);
+    window.scrollTo({ top: 0 });
+  };
 
   const handleLocationClick = (loc: LocationData) => {
     setSelectedLocation(loc);
   };
 
-  const goToMap = () => {
-    setView('map');
-    window.location.hash = 'map';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const goToMap = () => navigate('map');
+  const goToCover = () => navigate('cover');
 
-  const goToCover = () => {
-    setView('cover');
-    window.location.hash = '';
-  };
+  // The game page is self-contained, so it doesn't wait for the database.
+  if (!loaded && view !== 'game') {
+    return <LoadingScreen />;
+  }
 
   return (
     <div className="relative min-h-screen bg-[#050510] font-sans selection:bg-accent/30 overflow-x-hidden">
@@ -92,7 +87,14 @@ export default function App() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
           >
-            <Cover onEnter={goToMap} onEnterTimeline={() => setView('timeline')} onEnterAlbums={() => setView('singerAlbums')} />
+            <Cover
+              locations={locations}
+              config={config}
+              onEnter={goToMap}
+              onEnterTimeline={() => navigate('timeline')}
+              onEnterAlbums={() => navigate('singerAlbums')}
+              onEnterGame={() => navigate('game')}
+            />
           </motion.div>
         ) : view === 'timeline' ? (
           <motion.div
@@ -102,7 +104,17 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Timeline onBack={() => setView('map')} />
+            <Timeline onBack={() => navigate('map')} />
+          </motion.div>
+        ) : view === 'game' ? (
+          <motion.div
+            key="game"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <GamePage onBack={() => navigate('map')} />
           </motion.div>
         ) : view === 'singerAlbums' ? (
           <motion.div
@@ -112,7 +124,7 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <SingerAlbums onBack={() => setView('map')} />
+            <SingerAlbums onBack={() => navigate('map')} />
           </motion.div>
         ) : (
           <motion.div
@@ -133,7 +145,7 @@ export default function App() {
               </button>
               
               <button 
-                onClick={() => setView('timeline')}
+                onClick={() => navigate('timeline')}
                 className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
               >
                 <span className="relative flex h-2 w-2">
@@ -145,11 +157,19 @@ export default function App() {
               </button>
 
               <button 
-                onClick={() => setView('singerAlbums')}
+                onClick={() => navigate('singerAlbums')}
                 className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600/30 via-teal-600/20 to-cyan-600/30 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-emerald-500/40 hover:border-cyan-400/80 rounded-full transition-all text-emerald-300 hover:text-white font-black group shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
               >
                 <Disc size={16} className="group-hover:rotate-180 transition-transform duration-500 text-emerald-300 group-hover:text-white" />
                 <span className="text-[11px] tracking-[0.2em] font-black uppercase">歌手專輯 · Spotify</span>
+              </button>
+
+              <button 
+                onClick={() => navigate('game')}
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-fuchsia-600/30 hover:from-amber-500/50 hover:to-fuchsia-600/50 border border-amber-400/50 hover:border-amber-300/90 rounded-full transition-all text-amber-200 hover:text-white font-black shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:shadow-[0_0_25px_rgba(251,191,36,0.5)] scale-105 active:scale-95 cursor-pointer"
+              >
+                <Gamepad2 size={16} className="text-amber-300" />
+                <span className="text-[11px] tracking-[0.2em] font-black uppercase">紙箱人X · Game</span>
               </button>
             </div>
 
@@ -315,16 +335,18 @@ export default function App() {
                   className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
                 >
                   <div className="relative mb-12 drop-shadow-[0_0_80px_rgba(122,240,255,0.2)]">
-                    <motion.img 
-                      animate={{ y: [0, -20, 0] }}
-                      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                      src={getDirectImageUrl(archiveCover)} 
-                      alt="Archive Building"
-                      className="w-80 md:w-[600px] relative z-10 max-h-[420px] object-contain"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.opacity = '0';
-                      }}
-                    />
+                    {archiveCover && (
+                      <motion.img
+                        animate={{ y: [0, -20, 0] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                        src={archiveCover}
+                        alt="舊音軌存放區"
+                        className="w-80 md:w-[600px] relative z-10 max-h-[420px] object-contain"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.opacity = '0';
+                        }}
+                      />
+                    )}
                   </div>
                   <div className="space-y-6">
                     <h2 className="font-display text-5xl md:text-7xl text-white tracking-[0.2em] uppercase italic leading-none">
@@ -586,24 +608,54 @@ function Modal({ location, onClose }: { location: LocationData, onClose: () => v
   );
 }
 
-function Starfield() {
+function LoadingScreen() {
+  return (
+    <div className="fixed inset-0 bg-[#050510] flex flex-col items-center justify-center gap-6">
+      <div className="relative w-16 h-16">
+        <div className="absolute inset-0 rounded-full border-2 border-white/10" />
+        <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-accent animate-spin" />
+      </div>
+      <div className="text-center">
+        <div className="text-white/70 text-xs font-bold tracking-[0.5em] uppercase">FreeSoul Music</div>
+        <div className="text-white/30 text-[10px] tracking-[0.4em] mt-2">音樂宇宙載入中…</div>
+      </div>
+    </div>
+  );
+}
+
+// Memoized with positions generated once, so the stars stay put when
+// the rest of the map re-renders (e.g. while hovering a location).
+const Starfield = memo(function Starfield() {
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 80 }, () => ({
+        size: Math.random() * 3,
+        top: Math.random() * 100,
+        left: Math.random() * 100,
+        delay: Math.random() * 5,
+        duration: 2 + Math.random() * 3,
+        opacity: Math.random() * 0.7 + 0.3,
+      })),
+    []
+  );
+
   return (
     <>
-      {[...Array(80)].map((_, i) => (
-        <div 
+      {stars.map((s, i) => (
+        <div
           key={i}
           className="absolute bg-white rounded-full animate-pulse"
           style={{
-            width: `${Math.random() * 3}px`,
-            height: `${Math.random() * 3}px`,
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${2 + Math.random() * 3}s`,
-            opacity: Math.random() * 0.7 + 0.3
+            width: `${s.size}px`,
+            height: `${s.size}px`,
+            top: `${s.top}%`,
+            left: `${s.left}%`,
+            animationDelay: `${s.delay}s`,
+            animationDuration: `${s.duration}s`,
+            opacity: s.opacity
           }}
         />
       ))}
     </>
   );
-}
+});
