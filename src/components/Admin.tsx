@@ -7,6 +7,7 @@ import { LOCATIONS, LocationData, TimelineEvent, MainLine, Singer, Album, DEFAUL
 import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2, Disc } from 'lucide-react';
 import { getSpotifyEmbedUrl } from './SingerAlbums';
 import { ImageUploadInput } from './ImageUploadInput';
+import PendingReleases from './PendingReleases';
 
 const ADMIN_EMAIL = "dobe2589@gmail.com";
 
@@ -36,7 +37,7 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   // Timeline Data
   const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([]);
   const [mainLines, setMainLines] = useState<MainLine[]>([]);
-  const [activeTab, setActiveTab] = useState<'locations' | 'timeline' | 'albums'>('locations');
+  const [activeTab, setActiveTab] = useState<'locations' | 'timeline' | 'albums' | 'pending'>('locations');
 
   // Singers & Albums Data
   const [adminSingers, setAdminSingers] = useState<Singer[]>([]);
@@ -320,11 +321,23 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     }
   };
 
+  const [loginError, setLoginError] = useState('');
   const handleLogin = async () => {
+    setLoginError('');
+    // Always show the account picker, so a wrong account can be switched.
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
+      const reasons: Record<string, string> = {
+        'auth/unauthorized-domain': `這個網址（${window.location.hostname}）還沒加入 Firebase 的授權網域，請到 Firebase 後台 → Authentication → 設定 → 授權網域新增。`,
+        'auth/popup-blocked': '瀏覽器擋住了登入視窗，請允許這個網站的彈出式視窗後再試一次。',
+        'auth/popup-closed-by-user': '登入視窗被關閉了，請再試一次。',
+        'auth/cancelled-popup-request': '',
+        'auth/network-request-failed': '網路連線失敗，請稍後再試。',
+      };
+      setLoginError(reasons[e.code] ?? `登入失敗：${e.code || e.message}`);
     }
   };
 
@@ -600,6 +613,8 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           >
             使用 Google 帳號登入
           </button>
+          {user && <p className="mt-4 text-sm text-orange-300">目前登入的是 {user.email}，這個帳號沒有管理權限，請換一個帳號。</p>}
+          {loginError && <p role="alert" className="mt-4 text-sm text-red-400 leading-relaxed">{loginError}</p>}
           <button onClick={onClose} className="mt-4 text-white/40 text-xs underline">返回地圖</button>
         </div>
       </div>
@@ -667,6 +682,14 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             }`}
           >
             歌手與專輯管理
+          </button>
+          <button 
+            onClick={() => setActiveTab('pending')}
+            className={`flex-1 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all border ${
+              activeTab === 'pending' ? 'bg-amber-400 text-black border-amber-400' : 'bg-white/5 text-white/40 border-white/5 hover:bg-white/10'
+            }`}
+          >
+            待審作品
           </button>
         </div>
 
@@ -1625,6 +1648,20 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             </div>
           </section>
         ) : null}
+
+        {activeTab === 'pending' && (
+          <PendingReleases
+            singers={adminSingers}
+            albums={adminAlbums}
+            locations={localLocations}
+            onAlbumAdded={album => setAdminAlbums(prev => [...prev, album])}
+            events={timelineEvents}
+            onVideoAdded={({ locationId, eventId, title, url }) => {
+              if (locationId) setLocalLocations(prev => prev.map(l => l.id === locationId ? { ...l, videos: [...(l.videos || []), { title, url }] } : l));
+              if (eventId) setTimelineEvents(prev => prev.map(ev => ev.id === eventId ? { ...ev, media: [...(ev.media || []), { type: 'video', title, url }] } : ev));
+            }}
+          />
+        )}
 
         {activeTab === 'albums' && (
           <section className="space-y-16 animate-in fade-in slide-in-from-bottom-4 duration-500">

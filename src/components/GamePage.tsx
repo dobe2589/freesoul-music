@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Download, Play, Youtube, X, Lock } from 'lucide-react';
 import { GAME, STORY, FEATURES, CHARACTERS, CHAPTERS, DEMO_CHAPTERS, BOSSES, SCREENSHOTS, DEVLOGS } from '../content/game';
+import { Devlog, fetchGameDevlogs } from '../lib/releases';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -35,8 +36,15 @@ export default function GamePage({ onBack }: { onBack: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [shotIndex]);
 
-  const featured = DEVLOGS[0];
-  const current = DEVLOGS.find(v => v.id === playingVideo) ?? featured;
+  // Devlogs approved in the admin page go in front of the built-in ones.
+  const [newDevlogs, setNewDevlogs] = useState<Devlog[]>([]);
+  useEffect(() => {
+    fetchGameDevlogs().then(setNewDevlogs).catch(console.error);
+  }, []);
+  const devlogs = [...newDevlogs].reverse().concat(DEVLOGS);
+
+  const featured = devlogs[0];
+  const current = devlogs.find(v => v.id === playingVideo) ?? featured;
 
   return (
     <div className="relative min-h-screen bg-[#07051a] text-white overflow-x-hidden">
@@ -325,7 +333,7 @@ export default function GamePage({ onBack }: { onBack: () => void }) {
           <VideoFacade id={current.id} title={current.title} autoplay={!!playingVideo} key={current.id} />
 
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
-            {DEVLOGS.map(v => (
+            {devlogs.map(v => (
               <button
                 key={v.id}
                 onClick={() => {
