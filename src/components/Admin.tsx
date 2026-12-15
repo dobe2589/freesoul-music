@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { auth, db, googleProvider, handleFirestoreError, OperationType, getDirectImageUrl } from '../lib/firebase';
+import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
+import { getDirectImageUrl } from '../lib/imageUrl';
 import { signInWithPopup, onAuthStateChanged, User, signOut } from 'firebase/auth';
-import { doc, getDoc, setDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
+import { doc, getDocFromServer, setDoc, collection, getDocsFromServer, deleteDoc } from 'firebase/firestore';
 import { motion } from 'motion/react';
 import { LOCATIONS, LocationData, TimelineEvent, MainLine, Singer, Album, DEFAULT_SINGERS, DEFAULT_ALBUMS } from '../constants';
 import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2, Disc } from 'lucide-react';
@@ -55,10 +56,16 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     return unsub;
   }, []);
 
+  // Editing is blocked until everything has loaded: saving half-loaded or
+  // placeholder data would overwrite the real content.
+  const [dataState, setDataState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [dataError, setDataError] = useState('');
+
   const fetchData = async () => {
+    setDataState('loading');
     try {
       // Fetch Settings
-      const settingsDoc = await getDoc(doc(db, 'config', 'general'));
+      const settingsDoc = await getDocFromServer(doc(db, 'config', 'general'));
       if (settingsDoc.exists()) {
         const data = settingsDoc.data();
         setCoverBg(data.coverBackgroundUrl || '');
@@ -69,7 +76,7 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       }
 
       // Fetch Locations
-      const locsSnap = await getDocs(collection(db, 'locations'));
+      const locsSnap = await getDocsFromServer(collection(db, 'locations'));
       if (locsSnap.empty) {
         setLocalLocations(LOCATIONS.map(l => ({ ...l })));
       } else {
@@ -80,7 +87,7 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       }
 
       // Fetch Main Lines
-      const linesSnap = await getDocs(collection(db, 'main_lines'));
+      const linesSnap = await getDocsFromServer(collection(db, 'main_lines'));
       let fetchedLines: MainLine[] = [];
       if (!linesSnap.empty) {
         fetchedLines = linesSnap.docs.map(d => ({ ...d.data(), id: d.id } as MainLine));
@@ -91,14 +98,14 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       setMainLines(fetchedLines.sort((a, b) => a.order - b.order));
 
       // Fetch Timeline
-      const timelineSnap = await getDocs(collection(db, 'timeline'));
+      const timelineSnap = await getDocsFromServer(collection(db, 'timeline'));
       if (!timelineSnap.empty) {
         const fetched = timelineSnap.docs.map(d => ({ ...d.data(), id: d.id } as TimelineEvent));
         setTimelineEvents(fetched.sort((a, b) => a.order - b.order));
       }
 
       // Fetch Singers
-      const singersSnap = await getDocs(collection(db, 'singers'));
+      const singersSnap = await getDocsFromServer(collection(db, 'singers'));
       if (singersSnap.empty) {
         setAdminSingers(DEFAULT_SINGERS.map(s => ({ ...s })));
       } else {
@@ -107,15 +114,20 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       }
 
       // Fetch Albums
-      const albumsSnap = await getDocs(collection(db, 'albums'));
+      const albumsSnap = await getDocsFromServer(collection(db, 'albums'));
       if (albumsSnap.empty) {
         setAdminAlbums(DEFAULT_ALBUMS.map(a => ({ ...a })));
       } else {
         const fetched = albumsSnap.docs.map(d => ({ ...d.data(), id: d.id } as Album));
         setAdminAlbums(fetched.sort((a, b) => a.order - b.order));
       }
-    } catch (e) {
+      setDataState('ready');
+    } catch (e: any) {
       console.error(e);
+      setDataError(e.code === 'resource-exhausted'
+        ? '資料庫今天的免費讀取量用完了，大約台灣時間下午 4 點（夏令時間為 3 點）重置後就能使用。'
+        : `原因：${e.message}`);
+      setDataState('failed');
     }
   };
 
@@ -621,6 +633,24 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     );
   }
 
+  if (dataState !== 'ready') {
+    return (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-xl p-6">
+        <div className="max-w-md w-full glass p-8 rounded-2xl text-center text-white">
+          {dataState === 'loading' ? <p className="font-bold">讀取後台資料中…</p> : (
+            <>
+              <h2 className="text-xl font-bold mb-4">暫時讀不到後台資料</h2>
+              <p className="text-sm text-white/70 leading-relaxed">{dataError}</p>
+              <p className="text-sm text-white/70 leading-relaxed mt-2">為了避免蓋掉正式資料，先暫停編輯。</p>
+              <button onClick={fetchData} className="mt-6 w-full py-3 bg-white text-black font-bold rounded-lg hover:bg-white/90 transition-colors">重新讀取</button>
+            </>
+          )}
+          <button onClick={onClose} className="mt-4 text-white/40 text-xs underline">返回地圖</button>
+        </div>
+      </div>
+    );
+  }
+
   const mapItems = localLocations.filter(l => !l.isArchive);
   const archiveItems = localLocations.filter(l => l.isArchive);
 
@@ -656,6 +686,12 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             </button>
           </div>
         </header>
+
+        <p className="-mt-6 mb-8 text-xs text-white/50 leading-relaxed">
+          儲存或發布後，網站會在每天 04:20、10:20、16:20、22:20 左右更新。急著上線可以到{' '}
+          <a href="https://github.com/dobe2589/freesoul-music/actions/workflows/export-site-data.yml" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline underline-offset-2">GitHub</a>
+          {' '}按「Run workflow」。
+        </p>
 
         {/* Tab System */}
         <div className="flex gap-4 mb-12">

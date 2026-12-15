@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Check, ExternalLink, RotateCcw, Search, X } from 'lucide-react';
 import { Album, LocationData, Singer, TimelineEvent } from '../constants';
 import { getSpotifyEmbedUrl } from './SingerAlbums';
+import type { Devlog } from '../lib/siteData';
 import { DEVLOGS } from '../content/game';
 import {
-  cleanDevlogTitle, Devlog, fetchGameDevlogs, fetchPending, fetchReviews, guessLocation, guessSinger,
+  cleanDevlogTitle, fetchGameDevlogs, fetchPending, fetchReviews, guessLocation, guessSinger,
   normalizeTitle, PendingFile, PendingItem, releaseActions, ReviewStatus, VideoPlacement, youtubeId,
 } from '../lib/releases';
 
@@ -66,7 +67,7 @@ export default function PendingReleases({ singers, albums, locations, events, on
         <div>
           <h2 className="text-2xl font-black tracking-widest text-white">待審作品</h2>
           <p className="text-white/40 text-xs mt-1">
-            每週一早上自動檢查・上次檢查 {new Date(file.checkedAt).toLocaleString('zh-TW')}・按「發布」才會出現在網站上
+            每週一早上自動檢查・上次檢查 {new Date(file.checkedAt).toLocaleString('zh-TW')}・按「發布」後，下次網站資料更新時上線
           </p>
         </div>
         <button onClick={() => setShowSkipped(v => !v)} className="text-xs text-white/50 hover:text-white underline underline-offset-4 cursor-pointer">

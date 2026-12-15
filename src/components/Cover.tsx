@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LocationData } from '../constants';
-import { getDirectImageUrl } from '../lib/firebase';
+import { getDirectImageUrl } from '../lib/imageUrl';
 import { SiteConfig } from '../lib/useSiteData';
 import { X, ArrowRight, Youtube, Apple, Disc, Music, History, Gamepad2 } from 'lucide-react';
 

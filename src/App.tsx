@@ -3,17 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useMemo, memo } from 'react';
+import { useState, useEffect, useMemo, memo, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LocationData } from './constants';
 import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History, Gamepad2 } from 'lucide-react';
 import Cover from './components/Cover';
-import Admin from './components/Admin';
 import Timeline from './components/Timeline';
 import SingerAlbums from './components/SingerAlbums';
 import GamePage from './components/GamePage';
-import { getDirectImageUrl } from './lib/firebase';
+import { getDirectImageUrl } from './lib/imageUrl';
 import { useSiteData } from './lib/useSiteData';
+
+// Loaded only when opened, so visitors never download the admin page or Firebase.
+const Admin = lazy(() => import('./components/Admin'));
 
 type View = 'cover' | 'map' | 'timeline' | 'singerAlbums' | 'game';
 
@@ -134,42 +136,43 @@ export default function App() {
             exit={{ opacity: 0 }}
             className="relative h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth custom-scrollbar overflow-x-hidden"
           >
-            {/* Navigation Buttons */}
-            <div className="fixed top-6 left-6 z-50 flex flex-wrap items-center gap-3">
+            {/* Navigation Buttons: always one row, so they never reach the title below */}
+            <div className="fixed top-4 left-3 sm:top-6 sm:left-6 z-50 flex items-center gap-1.5 sm:gap-3 whitespace-nowrap">
               <button 
                 onClick={goToCover}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-white/60 hover:text-white"
+                aria-label="回封面"
+                className="flex items-center gap-2 px-2.5 sm:px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-white/60 hover:text-white"
               >
                 <ChevronLeft size={16} />
-                <span className="text-[10px] font-bold tracking-widest uppercase text-white/60">回封面</span>
+                <span className="hidden sm:inline text-[10px] font-bold tracking-widest uppercase text-white/60">回封面</span>
               </button>
               
               <button 
                 onClick={() => navigate('timeline')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-2.5 bg-gradient-to-r from-purple-600/30 via-pink-600/20 to-cyan-600/30 hover:from-purple-600/50 hover:to-cyan-600/50 border border-purple-500/40 hover:border-cyan-400/80 rounded-full transition-all text-purple-300 hover:text-white font-black group shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] lg:scale-105 active:scale-95 cursor-pointer"
               >
-                <span className="relative flex h-2 w-2">
+                <span className="relative hidden sm:flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
                 </span>
-                <History size={16} className="group-hover:rotate-[-45deg] transition-transform text-cyan-300 group-hover:text-white" />
-                <span className="text-[11px] tracking-[0.2em] font-black uppercase">宇宙紀事 · Chronos</span>
+                <History size={16} className="hidden sm:block group-hover:rotate-[-45deg] transition-transform text-cyan-300 group-hover:text-white" />
+                <span className="text-[11px] tracking-normal sm:tracking-widest lg:tracking-[0.2em] font-black uppercase">宇宙紀事<span className="hidden lg:inline"> · Chronos</span></span>
               </button>
 
               <button 
                 onClick={() => navigate('singerAlbums')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600/30 via-teal-600/20 to-cyan-600/30 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-emerald-500/40 hover:border-cyan-400/80 rounded-full transition-all text-emerald-300 hover:text-white font-black group shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] scale-105 active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-2.5 bg-gradient-to-r from-emerald-600/30 via-teal-600/20 to-cyan-600/30 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-emerald-500/40 hover:border-cyan-400/80 rounded-full transition-all text-emerald-300 hover:text-white font-black group shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] lg:scale-105 active:scale-95 cursor-pointer"
               >
-                <Disc size={16} className="group-hover:rotate-180 transition-transform duration-500 text-emerald-300 group-hover:text-white" />
-                <span className="text-[11px] tracking-[0.2em] font-black uppercase">歌手專輯 · Spotify</span>
+                <Disc size={16} className="hidden sm:block group-hover:rotate-180 transition-transform duration-500 text-emerald-300 group-hover:text-white" />
+                <span className="text-[11px] tracking-normal sm:tracking-widest lg:tracking-[0.2em] font-black uppercase">歌手專輯<span className="hidden lg:inline"> · Spotify</span></span>
               </button>
 
               <button 
                 onClick={() => navigate('game')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-fuchsia-600/30 hover:from-amber-500/50 hover:to-fuchsia-600/50 border border-amber-400/50 hover:border-amber-300/90 rounded-full transition-all text-amber-200 hover:text-white font-black shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:shadow-[0_0_25px_rgba(251,191,36,0.5)] scale-105 active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-2.5 bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-fuchsia-600/30 hover:from-amber-500/50 hover:to-fuchsia-600/50 border border-amber-400/50 hover:border-amber-300/90 rounded-full transition-all text-amber-200 hover:text-white font-black shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:shadow-[0_0_25px_rgba(251,191,36,0.5)] lg:scale-105 active:scale-95 cursor-pointer"
               >
-                <Gamepad2 size={16} className="text-amber-300" />
-                <span className="text-[11px] tracking-[0.2em] font-black uppercase">紙箱人X · Game</span>
+                <Gamepad2 size={16} className="hidden sm:block text-amber-300" />
+                <span className="text-[11px] tracking-normal sm:tracking-widest lg:tracking-[0.2em] font-black uppercase">紙箱人X<span className="hidden lg:inline"> · Game</span></span>
               </button>
             </div>
 
@@ -196,7 +199,7 @@ export default function App() {
               </div>
 
               <div className="relative z-10 flex flex-col items-center w-full">
-                <header className="py-12 md:py-20 px-8 text-center">
+                <header className="pt-20 pb-12 md:pt-24 md:pb-20 px-4 sm:px-8 text-center">
                   <motion.h1 
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -423,7 +426,7 @@ export default function App() {
           <Modal location={selectedLocation} onClose={() => setSelectedLocation(null)} />
         )}
         {showAdmin && (
-          <Admin onClose={() => setShowAdmin(false)} />
+          <Suspense fallback={null}><Admin onClose={() => setShowAdmin(false)} /></Suspense>
         )}
       </AnimatePresence>
     </div>

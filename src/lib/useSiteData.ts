@@ -1,18 +1,11 @@
-import { useEffect, useState } from 'react';
-import { collection, doc, onSnapshot } from 'firebase/firestore';
-import { db } from './firebase';
+import { useMemo } from 'react';
 import { LOCATIONS, LocationData } from '../constants';
+import { SiteConfig, useSiteContent } from './siteData';
 
-export interface SiteConfig {
-  coverBackgroundUrl?: string;
-  coverLogoUrl?: string;
-  mapBackgroundUrl?: string;
-  archiveCoverImage?: string;
-  socialLinks?: { name: string; url: string }[];
-}
+export type { SiteConfig };
 
 // Built-in locations are used only for their display order; their content
-// always comes from Firestore, so visitors never see stale placeholder data.
+// always comes from the site data, so visitors never see stale placeholder data.
 const DEFAULT_ORDER = new Map(LOCATIONS.map((loc, i) => [loc.id, i]));
 
 function sortLocations(list: LocationData[]): LocationData[] {
@@ -24,46 +17,11 @@ function sortLocations(list: LocationData[]): LocationData[] {
   });
 }
 
-/**
- * One shared, real-time subscription to the site's locations and general
- * settings. `loaded` turns true once both have arrived from Firestore.
- */
+const EMPTY: SiteConfig = {};
+
+/** The site's locations and general settings. */
 export function useSiteData() {
-  const [locations, setLocations] = useState<LocationData[]>([]);
-  const [config, setConfig] = useState<SiteConfig>({});
-  const [locationsLoaded, setLocationsLoaded] = useState(false);
-  const [configLoaded, setConfigLoaded] = useState(false);
-
-  useEffect(() => {
-    const unsubLocs = onSnapshot(
-      collection(db, 'locations'),
-      (snap) => {
-        setLocations(sortLocations(snap.docs.map((d) => d.data() as LocationData)));
-        setLocationsLoaded(true);
-      },
-      (err) => {
-        console.error('Failed to load locations', err);
-        setLocationsLoaded(true);
-      }
-    );
-
-    const unsubConfig = onSnapshot(
-      doc(db, 'config', 'general'),
-      (snap) => {
-        setConfig(snap.exists() ? (snap.data() as SiteConfig) : {});
-        setConfigLoaded(true);
-      },
-      (err) => {
-        console.error('Failed to load settings', err);
-        setConfigLoaded(true);
-      }
-    );
-
-    return () => {
-      unsubLocs();
-      unsubConfig();
-    };
-  }, []);
-
-  return { locations, config, loaded: locationsLoaded && configLoaded };
+  const { data, failed } = useSiteContent();
+  const locations = useMemo(() => sortLocations(data?.locations ?? []), [data]);
+  return { locations, config: data?.config ?? EMPTY, loaded: !!data || failed };
 }

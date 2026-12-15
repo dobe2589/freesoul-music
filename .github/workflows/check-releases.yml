@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 
-concurrency: check-releases
+concurrency: commit-to-main
 
 jobs:
   check:

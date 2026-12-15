@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Upload, Image as ImageIcon, X, RefreshCw, Link as LinkIcon, Check, Eye } from 'lucide-react';
-import { getDirectImageUrl } from '../lib/firebase';
+import { getDirectImageUrl } from '../lib/imageUrl';
 
 interface ImageUploadInputProps {
   value: string;

@@ -1,47 +1,19 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { db, getDirectImageUrl } from '../lib/firebase';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
+import { getDirectImageUrl } from '../lib/imageUrl';
+import { useSiteContent } from '../lib/siteData';
 import { TimelineEvent } from '../constants';
 import { ChevronLeft, Youtube, Video, ExternalLink, Calendar, GitBranch, ArrowRight, X, PlayCircle } from 'lucide-react';
 
 export default function Timeline({ onBack }: { onBack: () => void }) {
-  const [events, setEvents] = useState<TimelineEvent[]>([]);
+  const { data, failed } = useSiteContent();
+  const events = data?.timeline ?? [];
   const [selectedEvent, setSelectedEvent] = useState<TimelineEvent | null>(null);
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
   
   const [selectedTrack, setSelectedTrack] = useState<string>('all');
-  const [mainLines, setMainLines] = useState<{ id: string; name: string; color: string }[]>([]);
-
-  useEffect(() => {
-    const qLines = query(collection(db, 'main_lines'), orderBy('order', 'asc'));
-    const unsubLines = onSnapshot(qLines, (snap) => {
-      const fetched = snap.docs.map(d => ({
-        id: d.id,
-        ...d.data()
-      })) as { id: string; name: string; color: string }[];
-      
-      if (fetched.length === 0) {
-        setMainLines([{ id: 'main', name: '預設主線', color: '#06b6d4' }]);
-      } else {
-        setMainLines(fetched);
-      }
-    });
-    return unsubLines;
-  }, []);
-
-  useEffect(() => {
-    const q = query(collection(db, 'timeline'), orderBy('order', 'asc'));
-    const unsub = onSnapshot(q, (snap) => {
-      const fetched = snap.docs.map(d => ({ 
-        ...d.data(), 
-        id: d.id 
-      }) as TimelineEvent);
-      setEvents(fetched);
-    });
-    return unsub;
-  }, []);
+  const mainLines = data?.mainLines.length ? data.mainLines : [{ id: 'main', name: '預設主線', color: '#06b6d4' }];
 
   const mainEvents = events.filter(e => {
     const isMainType = e.type === 'main' || (!e.parentId && e.type !== 'branch');
@@ -264,7 +236,7 @@ export default function Timeline({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className="h-64 flex items-center justify-center">
-            <div className="text-white/20 text-[10px] uppercase tracking-[0.5em] font-black italic">The Story Continues...</div>
+            <div className="text-white/20 text-[10px] uppercase tracking-[0.5em] font-black italic">{failed ? '暫時讀不到紀事資料，請稍後再來' : data ? 'The Story Continues...' : '讀取中…'}</div>
           </div>
         </div>
       </main>

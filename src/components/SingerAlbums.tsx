@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { db } from '../lib/firebase';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { Singer, Album, DEFAULT_SINGERS, DEFAULT_ALBUMS } from '../constants';
+import React, { useState } from 'react';
+import { useSiteContent } from '../lib/siteData';
+import { Album } from '../constants';
 import { ChevronLeft, Disc, Music, Calendar, Search, Play, X, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -23,53 +22,12 @@ export function getSpotifyEmbedUrl(url: string) {
 }
 
 const SingerAlbums: React.FC<SingerAlbumsProps> = ({ onBack }) => {
-  const [singers, setSingers] = useState<Singer[]>([]);
-  const [albums, setAlbums] = useState<Album[]>([]);
+  const { data, failed } = useSiteContent();
+  const singers = data?.singers ?? [];
+  const albums = data?.albums ?? [];
   const [selectedSingerId, setSelectedSingerId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAlbum, setSelectedAlbum] = useState<Album | null>(null);
-
-  // Subscribe to Singers
-  useEffect(() => {
-    const q = query(collection(db, 'singers'), orderBy('order', 'asc'));
-    const unsub = onSnapshot(q, (snap) => {
-      const fetched = snap.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Singer[];
-      
-      if (fetched.length === 0) {
-        setSingers(DEFAULT_SINGERS);
-      } else {
-        setSingers(fetched);
-      }
-    }, (error) => {
-      console.warn("Firestore error getting singers, falling back to defaults", error);
-      setSingers(DEFAULT_SINGERS);
-    });
-    return unsub;
-  }, []);
-
-  // Subscribe to Albums
-  useEffect(() => {
-    const q = query(collection(db, 'albums'), orderBy('order', 'asc'));
-    const unsub = onSnapshot(q, (snap) => {
-      const fetched = snap.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Album[];
-      
-      if (fetched.length === 0) {
-        setAlbums(DEFAULT_ALBUMS);
-      } else {
-        setAlbums(fetched);
-      }
-    }, (error) => {
-      console.warn("Firestore error getting albums, falling back to defaults", error);
-      setAlbums(DEFAULT_ALBUMS);
-    });
-    return unsub;
-  }, []);
 
   // Filter & Search Logic
   const filteredAlbums = albums.filter(album => {
@@ -275,8 +233,8 @@ const SingerAlbums: React.FC<SingerAlbumsProps> = ({ onBack }) => {
           <div className="py-24 border border-dashed border-white/5 rounded-3xl flex flex-col items-center justify-center gap-4 text-center px-6">
             <Disc className="w-12 h-12 text-white/10 animate-spin" style={{ animationDuration: '6s' }} />
             <div>
-              <p className="text-white/30 text-xs font-black uppercase tracking-[0.2em] mb-1">找不到相關專輯</p>
-              <p className="text-white/20 text-[10px]">試試看切換其他歌手，或是輸入其他關鍵字搜尋</p>
+              <p className="text-white/30 text-xs font-black uppercase tracking-[0.2em] mb-1">{failed ? '暫時讀不到專輯資料' : data ? '找不到相關專輯' : '讀取中…'}</p>
+              <p className="text-white/20 text-[10px]">{failed ? '請稍後再回來看看' : data ? '試試看切換其他歌手，或是輸入其他關鍵字搜尋' : ''}</p>
             </div>
           </div>
         )}

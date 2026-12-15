@@ -1,5 +1,6 @@
 import { arrayUnion, doc, getDoc, setDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
+import type { Devlog } from './siteData';
 import { Album, LocationData, Singer } from '../constants';
 
 export interface PendingItem {
@@ -15,7 +16,6 @@ export interface PendingItem {
 export interface PendingFile { checkedAt: string; errors: string[]; items: PendingItem[] }
 export type ReviewStatus = 'published' | 'skipped' | 'pending';
 export interface VideoPlacement { locationId: string; eventId: string; title: string; url: string }
-export interface Devlog { id: string; title: string }
 
 // The weekly job commits here; reading the raw file avoids waiting for a site deploy.
 const RAW_URL = 'https://raw.githubusercontent.com/dobe2589/freesoul-music/main/public/pending-releases.json';

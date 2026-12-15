@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Download, Play, Youtube, X, Lock } from 'lucide-react';
 import { GAME, STORY, FEATURES, CHARACTERS, CHAPTERS, DEMO_CHAPTERS, BOSSES, SCREENSHOTS, DEVLOGS } from '../content/game';
-import { Devlog, fetchGameDevlogs } from '../lib/releases';
+import { useSiteContent } from '../lib/siteData';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -37,10 +37,7 @@ export default function GamePage({ onBack }: { onBack: () => void }) {
   }, [shotIndex]);
 
   // Devlogs approved in the admin page go in front of the built-in ones.
-  const [newDevlogs, setNewDevlogs] = useState<Devlog[]>([]);
-  useEffect(() => {
-    fetchGameDevlogs().then(setNewDevlogs).catch(console.error);
-  }, []);
+  const newDevlogs = useSiteContent().data?.gameDevlogs ?? [];
   const devlogs = [...newDevlogs].reverse().concat(DEVLOGS);
 
   const featured = devlogs[0];
