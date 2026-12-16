@@ -20,20 +20,21 @@ function decode(v) {
 const decodeFields = (fields = {}) => Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, decode(v)]));
 
 let bytes = 0;
+// 用查詢（runQuery）讀取，和網站本身的讀法相同；REST 的列表功能會被資料庫拒絕（403）。
 async function readCollection(name) {
-  const docs = [];
-  let pageToken = '';
-  do {
-    const url = `${BASE}/${name}?pageSize=100&key=${cfg.apiKey}${pageToken && `&pageToken=${encodeURIComponent(pageToken)}`}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
-    const text = await res.text();
-    if (!res.ok) throw new Error(`讀取 ${name} 失敗：HTTP ${res.status} ${text.slice(0, 300)}`);
-    bytes += text.length;
-    const page = JSON.parse(text);
-    for (const d of page.documents ?? []) docs.push({ ...decodeFields(d.fields), id: d.name.split('/').pop() });
-    pageToken = page.nextPageToken ?? '';
-  } while (pageToken);
-  return docs;
+  const res = await fetch(`${BASE}:runQuery?key=${cfg.apiKey}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: name }] } }),
+    signal: AbortSignal.timeout(120000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`讀取 ${name} 失敗：HTTP ${res.status} ${text.slice(0, 300)}`);
+  bytes += text.length;
+  const rows = JSON.parse(text);
+  const failed = rows.find(r => r.error);
+  if (failed) throw new Error(`讀取 ${name} 中斷：${JSON.stringify(failed.error).slice(0, 300)}`);
+  return rows.filter(r => r.document).map(({ document: d }) => ({ ...decodeFields(d.fields), id: d.name.split('/').pop() }));
 }
 
 const images = new Map();

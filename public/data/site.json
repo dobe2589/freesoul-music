@@ -1,0 +1,2067 @@
+{
+ "config": {
+  "coverBackgroundUrl": "/data/img/975de62787eb23a9.webp",
+  "mapBackgroundUrl": "/data/img/f8137cc1d04dbdf9.webp",
+  "archiveCoverImage": "/data/img/1a048c8088287ed4.webp",
+  "coverLogoUrl": "/data/img/b375af7fc27f553d.png",
+  "socialLinks": []
+ },
+ "locations": [
+  {
+   "hitArea": {
+    "h": 0,
+    "x": 0,
+    "y": 0,
+    "w": 0
+   },
+   "characterName": "12道陰影",
+   "isArchive": true,
+   "videos": [],
+   "id": "archive-1777570989842",
+   "name": "12道陰影：黃道暗面",
+   "nameEn": "The Dark Side of Zodiac",
+   "sceneImage": "/data/img/f77e5363c9baaa6e.webp",
+   "underConstruction": false,
+   "coverImage": "",
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjqiIW6DE42n4mcCqCWOEW9v",
+     "label": "全集"
+    }
+   ],
+   "characterTitle": "歷史回響",
+   "description": "「陽光越烈，陰影越深。」\n\n這裡不談幸運色，不看每週運勢，只直視靈魂最真實的裂縫。\n每個人都有一個不想被看見的自己，那些被壓抑的怪物、不被理解的偏執、以及在深夜裡獨自舔舐的傷口。\n\n【12道陰影：黃道暗面】原創音樂企劃。\n我們將剝開 12 星座的刻板外衣，用 12 首專屬的內心獨白，釋放那些藏在光鮮亮麗背後的暗黑靈魂。\n\n找到你的星座，戴上耳機。\n允許自己在這片黑暗中，暫時卸下防備。",
+   "audioPreviews": [],
+   "character": {
+    "width": 0,
+    "y": 0,
+    "image": "",
+    "x": 0
+   }
+  },
+  {
+   "hitArea": {
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "x": 0
+   },
+   "character": {
+    "x": 0,
+    "width": 0,
+    "image": "",
+    "y": 0
+   },
+   "characterName": "遺忘的聲音",
+   "underConstruction": false,
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjohYs-tayLEHPIwaxCUMt5Y",
+     "label": "撥放清單"
+    }
+   ],
+   "id": "archive-1777571016803",
+   "name": "尋找被遺忘的聲音",
+   "coverImage": "",
+   "characterTitle": "歷史回響",
+   "nameEn": "Covers & Remakes",
+   "videos": [],
+   "audioPreviews": [],
+   "isArchive": true,
+   "description": "有些聲音曾深深打動我們，卻在時間中漸漸消散。\n這個播放清單，是為了讓那些被遺忘的旋律重新發聲。\n翻唱 ✦ 重製 ✦ 賦予舊曲新魂。\n我用新的編曲與聲音，\n重新召喚那些我們曾經愛過的音樂——\n讓它們以更純粹的品質回歸。\n\nReimagining forgotten melodies with new voices. Every note, a memory revived.",
+   "sceneImage": "/data/img/cd15f2533503529e.webp"
+  },
+  {
+   "characterTitle": "歷史回響",
+   "character": {
+    "width": 0,
+    "x": 0,
+    "y": 0,
+    "image": ""
+   },
+   "id": "archive-1777571099844",
+   "name": "靈魂深處的聲音",
+   "characterName": "靈魂深處的聲音",
+   "description": "這個播放清單是為那些渴望深入自我、與內心靈魂對話的聽眾精心創作。每一段旋律都如同從靈魂深處傳來的聲音，帶你進入內心最隱秘的角落，感受那份寧靜、孤獨與無聲的力量。透過音樂，你將進行一次自我探索的旅程，釋放壓力、平靜心靈，找到內心真正的自我。\n\n靈魂的聲音 不僅僅是音符的流動，更是心靈的低語。無論是在夜晚的寂靜中，還是日常喧囂裡，你都能在這些音樂中找到片刻的平和與反思。讓這些旋律帶你穿越黑暗與光明，觸摸靈魂的最深處。",
+   "hitArea": {
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "x": 0
+   },
+   "nameEn": "Sounds from the Inner Soul",
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjqZYGOHBSWdEm5UcnYPTBAA",
+     "label": "撥放清單"
+    }
+   ],
+   "videos": [],
+   "underConstruction": false,
+   "coverImage": "",
+   "audioPreviews": [],
+   "sceneImage": "/data/img/b1a277c2e044f709.webp",
+   "isArchive": true
+  },
+  {
+   "id": "archive-1777571326164",
+   "hitArea": {
+    "w": 0,
+    "y": 0,
+    "x": 0,
+    "h": 0
+   },
+   "isArchive": true,
+   "audioPreviews": [],
+   "underConstruction": false,
+   "character": {
+    "y": 0,
+    "image": "",
+    "width": 0,
+    "x": 0
+   },
+   "characterName": "療傷系情歌",
+   "characterTitle": "歷史回響",
+   "coverImage": "",
+   "name": "療傷系情歌",
+   "playlists": [
+    {
+     "label": "撥放清單",
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjpVEo2VbC16jCGwPHFUY2AT"
+    }
+   ],
+   "sceneImage": "/data/img/5c07d08682f1c94a.webp",
+   "videos": [],
+   "description": "每段愛情都有它的美麗與破碎，但有些愛情的結局註定是悲劇。這個播放清單精選了各種情感交織的愛情音樂，透過旋律講述那些無法圓滿的愛戀、心碎的回憶與錯過的情感。這些音樂如同一面鏡子，反映出人們在愛中迷失與重生的複雜情感。\n\n這些音樂讓你體驗愛情中的錯過、犧牲與無法挽回的痛苦，每一個音符都帶著深深的遺憾與心碎。當愛情與命運交織，悲劇的結局有時顯得不可避免。讓這些旋律帶領你穿越每段愛戀中的掙扎與失落，感受那份無法重來的深情與悲哀。",
+   "nameEn": "愛情悲劇靈魂音樂特輯"
+  },
+  {
+   "hitArea": {
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "x": 0
+   },
+   "id": "archive-1777571381648",
+   "isArchive": true,
+   "audioPreviews": [],
+   "underConstruction": false,
+   "character": {
+    "y": 0,
+    "image": "",
+    "x": 0,
+    "width": 0
+   },
+   "characterName": "靈魂詩篇",
+   "characterTitle": "歷史回響",
+   "coverImage": "",
+   "name": "失去 ",
+   "playlists": [
+    {
+     "label": "撥放清單",
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjpaPPSEGhaDKR9qzTHcbr2Z"
+    }
+   ],
+   "sceneImage": "/data/img/c6dd253950ad1fcd.webp",
+   "description": "我們都曾經失去：方向、語言、愛與自己。\n這張專輯，是獻給每一位在沉默中思索過的靈魂——\n在這裡，我們用聲音與故事，撿拾那些無聲的片段。\n🎧 每一首歌，都是一段靈魂對話。",
+   "videos": [],
+   "nameEn": "What We Left Behind"
+  },
+  {
+   "characterTitle": "歷史回響",
+   "hitArea": {
+    "w": 0,
+    "y": 0,
+    "x": 0,
+    "h": 0
+   },
+   "isArchive": true,
+   "name": "放下",
+   "id": "archive-1777571506560",
+   "sceneImage": "/data/img/b6726606473c55d7.webp",
+   "characterName": "靈魂詩篇",
+   "description": "六根本煩惱\n貪．嗔．癡．慢．疑\n五利使：身見、邊見、邪見、見取見、戒禁取",
+   "coverImage": "",
+   "audioPreviews": [],
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjrSmAmrWMRl6HTcJAc1zSKa",
+     "label": "撥放清單"
+    }
+   ],
+   "nameEn": "貪．嗔．癡．慢．疑．惡見",
+   "videos": [],
+   "character": {
+    "x": 0,
+    "width": 0,
+    "image": "",
+    "y": 0
+   },
+   "underConstruction": false
+  },
+  {
+   "characterTitle": "歷史回響",
+   "hitArea": {
+    "y": 0,
+    "w": 0,
+    "x": 0,
+    "h": 0
+   },
+   "isArchive": true,
+   "name": "第二樂章 - 夢",
+   "id": "archive-1777571759401",
+   "sceneImage": "/data/img/bfa85ac906f61528.webp",
+   "characterName": "夢",
+   "description": "「FreeSoul Music 第二樂章 - 夢」是一場音樂與故事交織的旅程，每一首曲目都承載著不同的情感與靈魂碎片，帶領聽眾探索 夢境、記憶、希望與迷失 的交錯世界。",
+   "coverImage": "",
+   "audioPreviews": [],
+   "playlists": [
+    {
+     "label": "撥放清單",
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjp9qS02txv24hfEPBAan6ob"
+    }
+   ],
+   "nameEn": "FreeSoul Music",
+   "videos": [],
+   "character": {
+    "x": 0,
+    "width": 0,
+    "image": "",
+    "y": 0
+   },
+   "underConstruction": false
+  },
+  {
+   "characterName": "相遇",
+   "description": "FREE SOUL",
+   "character": {
+    "y": 0,
+    "width": 0,
+    "image": "",
+    "x": 0
+   },
+   "id": "archive-1777571792340",
+   "characterTitle": "歷史回響",
+   "underConstruction": false,
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjphqf0IfOOKSWEPbCBHD47z",
+     "label": "撥放清單"
+    }
+   ],
+   "name": "第一樂章 - 相遇",
+   "coverImage": "",
+   "nameEn": "FreeSoul Music",
+   "sceneImage": "/data/img/5922dafbe7b70c92.webp",
+   "videos": [],
+   "isArchive": true,
+   "audioPreviews": [],
+   "hitArea": {
+    "w": 0,
+    "y": 0,
+    "h": 0,
+    "x": 0
+   }
+  },
+  {
+   "sceneImage": "/data/img/39ce8407124e6be5.webp",
+   "isArchive": true,
+   "coverImage": "",
+   "id": "archive-1777572051682",
+   "hitArea": {
+    "w": 0,
+    "y": 0,
+    "x": 0,
+    "h": 0
+   },
+   "audioPreviews": [],
+   "description": "沉浸在黑暗、神秘與迷幻的音符中，與 FreeSoul Music 一同探索恐懼與希望的交錯。這個特製播放清單精選了多首扣人心弦的原創音樂，結合電子音樂、心靈旋律及萬聖節迷因元素，為你打造一個前所未有的音樂冒險。",
+   "name": "萬聖節歌曲",
+   "characterTitle": "歷史回響",
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjrqKvgSO_jNqB2jpYaMkFha",
+     "label": "撥放清單"
+    }
+   ],
+   "characterName": "黑暗人性集合",
+   "nameEn": "Halloween Vibes",
+   "videos": [],
+   "underConstruction": false,
+   "character": {
+    "width": 0,
+    "y": 0,
+    "x": 0,
+    "image": ""
+   }
+  },
+  {
+   "id": "archive-1777572115591",
+   "description": "日文歌曲精選輯",
+   "isArchive": true,
+   "characterTitle": "歷史回響",
+   "audioPreviews": [],
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjqLLu_odzCbTa3rVqLCs31a",
+     "label": "撥放清單"
+    }
+   ],
+   "hitArea": {
+    "x": 0,
+    "h": 0,
+    "w": 0,
+    "y": 0
+   },
+   "underConstruction": false,
+   "name": "日文歌曲精選輯",
+   "characterName": "精選輯",
+   "character": {
+    "width": 0,
+    "x": 0,
+    "image": "",
+    "y": 0
+   },
+   "coverImage": "",
+   "nameEn": "FreeSoul Music",
+   "sceneImage": "/data/img/2b5426015933481b.webp",
+   "videos": []
+  },
+  {
+   "name": "說書人酒館",
+   "nameEn": "Bardic Tavern",
+   "underConstruction": false,
+   "audioPreviews": [],
+   "description": "昏黃燈下，威士忌晃動著故事。爵士、靈魂、藍調——讓沙啞的嗓音與煙霧一起，溶進深夜的時光。",
+   "character": {
+    "image": "/data/img/28ee1d448e133f4a.png",
+    "width": 10,
+    "x": 30,
+    "y": 48
+   },
+   "isArchive": false,
+   "hitArea": {
+    "h": 20,
+    "y": 38,
+    "x": 25,
+    "w": 12
+   },
+   "characterTitle": "靈魂說書人",
+   "videos": [
+    {
+     "title": "",
+     "url": "https://youtu.be/N_XH743TB64"
+    },
+    {
+     "url": "https://youtu.be/KoIfVBtxLqo",
+     "title": ""
+    }
+   ],
+   "id": "bar-isle",
+   "playlist": "",
+   "playlists": [
+    {
+     "label": "",
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjqbU33TQAK8apAVoTld06ZM"
+    }
+   ],
+   "characterName": "VOICE",
+   "coverImage": "/data/img/4f92312bf173b685.webp"
+  },
+  {
+   "playlist": "",
+   "characterName": "天邪鬼",
+   "isArchive": false,
+   "coverImage": "/data/img/88821af4d47255f5.webp",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=FoHKrs-hVwg",
+     "title": "還是不想被看到"
+    },
+    {
+     "title": "是這世界瘋了 還是天邪鬼瘋了",
+     "url": "https://www.youtube.com/watch?v=xHFokLdcEkI"
+    },
+    {
+     "url": "https://youtu.be/kTUhljMHycY",
+     "title": "閉嘴啦"
+    },
+    {
+     "title": "過載警告",
+     "url": "https://youtu.be/NedRkpw6vC4?si=XtJTLrTAD75Vr6IG"
+    },
+    {
+     "title": "歡迎來到壞軌區",
+     "url": "https://youtu.be/kt1MLDf6ZBc"
+    },
+    {
+     "title": "多巴胺",
+     "url": "https://youtu.be/8cCS5AwmNLc"
+    }
+   ],
+   "nameEn": "Broken Track Zone",
+   "characterTitle": "BUG",
+   "description": "霓虹街頭，扭曲節拍。當系統崩壞，音律以最狂野的姿態重生。打破第四面牆的傲嬌BUG",
+   "hitArea": {
+    "w": 18,
+    "y": 72,
+    "h": 22,
+    "x": 53
+   },
+   "character": {
+    "x": 60,
+    "image": "/data/img/cb0f865545d84080.png",
+    "y": 82,
+    "width": 11
+   },
+   "id": "broken-track",
+   "name": "壞軌區",
+   "underConstruction": false,
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjo3lVePIUSxczlZlV39JRj-",
+     "label": "天邪鬼入侵軌"
+    },
+    {
+     "label": "壞軌區",
+     "url": "https://www.youtube.com/playlist?list=PLPC9z6IpVM4U"
+    }
+   ],
+   "audioPreviews": []
+  },
+  {
+   "character": {
+    "image": "/data/img/6cb39fb69e3b3b9f.png",
+    "width": 12,
+    "y": 16,
+    "x": 82
+   },
+   "isArchive": false,
+   "underConstruction": true,
+   "sceneImage": "https://images4.imagebam.com/50/ba/90/ME1CNCDJ_o.png",
+   "audioPreviews": [],
+   "playlist": "",
+   "coverImage": "/data/img/f93414964e3285a1.webp",
+   "hitArea": {
+    "w": 20,
+    "x": 72,
+    "y": 8,
+    "h": 25
+   },
+   "description": "霓虹摩天輪轉動不息，紫髮少女駐守唱盤。EDM、Future Bass、Synthwave——讓每一個音符都成為派對的火花。",
+   "characterName": "DARK",
+   "videos": [],
+   "id": "cyber-island",
+   "nameEn": "Cyber Carnival",
+   "playlists": [],
+   "name": "像素遊樂園"
+  },
+  {
+   "playlist": "",
+   "coverImage": "/data/img/90bc69207647044d.webp",
+   "videos": [
+    {
+     "url": "https://youtu.be/0ChPdM4tsYs?si=73U90h088hbbJspZ",
+     "title": "鏡中初醒"
+    },
+    {
+     "title": "靈魂的縫隙",
+     "url": "https://youtu.be/Nm4M5UasSCY?si=QZcLZ_gBdFGRUgNl"
+    }
+   ],
+   "nameEn": "Data World Tree",
+   "name": "數據世界之樹",
+   "characterName": "Hikari光",
+   "underConstruction": false,
+   "id": "data-tree",
+   "playlists": [
+    {
+     "label": "尋找",
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjqX_kX8pATkx7AfLdO7djSk&si=nfKbN4s2Y53QUCrN"
+    },
+    {
+     "label": "鏡中世界",
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjojvLKgKqfpgnsCRbqF9zwz&si=EAdMvyqSl-1qmnBM"
+    },
+    {
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjojvLKgKqfpgnsCRbqF9zwz&si=fzNJ8ozll6TeV9OR",
+     "label": "FreeSoul宇宙時間線"
+    }
+   ],
+   "character": {
+    "width": 11,
+    "image": "/data/img/46750a6904e99b2d.png",
+    "y": 55,
+    "x": 52
+   },
+   "audioPreviews": [],
+   "isArchive": false,
+   "description": "世界的中心，連結所有音樂之地。在這裡，數據化作枝葉，旋律化作果實。所有故事的起點，也是所有旅程的歸途。",
+   "characterTitle": "迷失的頻率",
+   "hitArea": {
+    "x": 42,
+    "w": 20,
+    "h": 25,
+    "y": 42
+   }
+  },
+  {
+   "audioPreviews": [],
+   "videos": [],
+   "playlists": [],
+   "nameEn": "Headphone Room",
+   "id": "headphone-isle",
+   "name": "FreeSoul Music工作室",
+   "coverImage": "/data/img/f23f92758f7b4684.webp",
+   "description": "巨大耳機罩下，少年抱著熊與夢一同沉睡。Lo-fi、Chill、輕音樂——讓世界的嘈雜暫時遠離，只剩下溫柔的呼吸聲。",
+   "character": {
+    "x": 72,
+    "width": 10,
+    "image": "/data/img/5a7544c3c6a3c747.png",
+    "y": 52
+   },
+   "characterName": "SHADOW",
+   "isArchive": false,
+   "playlist": "",
+   "underConstruction": true,
+   "hitArea": {
+    "y": 42,
+    "h": 20,
+    "w": 14,
+    "x": 66
+   }
+  },
+  {
+   "isArchive": false,
+   "characterName": "晴明&玉藻前",
+   "character": {
+    "y": 85,
+    "x": 11,
+    "image": "/data/img/323edc96a2e326b0.png",
+    "width": 13
+   },
+   "playlist": "",
+   "description": "💀 夜幕降臨，百鬼夜行，當旋律響起，真實與幻象交錯！\n【闇の帳が降り、百鬼たちが目を覚ます。旋律は魂を揺らし、夢と現が交わる。】\n\n「FreeSoul Music 第三樂章 - 百鬼夜行」是一場穿越生死、夢境與現實的音樂旅程。\n靈魂在黑暗中低語，幽冥的旋律在夜色裡流轉，揭露隱藏於深處的故事與記憶。\n",
+   "name": "百鬼夜曲",
+   "videos": [
+    {
+     "url": "https://youtu.be/3CUUkuchyew",
+     "title": "毛倡妓"
+    },
+    {
+     "url": "https://youtu.be/6LrnZryQfTc",
+     "title": "煙煙羅"
+    },
+    {
+     "url": "https://youtu.be/HoX-K0ZUSwE",
+     "title": "黑塚"
+    }
+   ],
+   "hitArea": {
+    "h": 22,
+    "y": 75,
+    "x": 5,
+    "w": 18
+   },
+   "id": "hyakki-yakou",
+   "underConstruction": false,
+   "nameEn": "Hyakki Yakou",
+   "audioPreviews": [],
+   "playlists": [
+    {
+     "label": "百鬼夜曲",
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjrTICzezpkwQNSc65zdq1F-&si=dT2uuJImZH1Tzl5t"
+    }
+   ],
+   "coverImage": ""
+  },
+  {
+   "character": {
+    "image": "/data/img/a8baa4e96ca24610.png",
+    "width": 14,
+    "x": 80,
+    "y": 82
+   },
+   "videos": [
+    {
+     "url": "https://youtu.be/lh8WQQaI-sw",
+     "title": "黒い涙 "
+    },
+    {
+     "url": "https://youtu.be/lK8_HVHCjTk",
+     "title": "遺された手紙"
+    }
+   ],
+   "isArchive": false,
+   "playlist": "",
+   "coverImage": "/data/img/0c8be3d75e1b514e.webp",
+   "nameEn": "Mirror Void",
+   "underConstruction": false,
+   "characterName": "朧",
+   "audioPreviews": [],
+   "name": "鏡中虛空",
+   "hitArea": {
+    "h": 22,
+    "y": 75,
+    "x": 74,
+    "w": 18
+   },
+   "characterTitle": "鏡中囚禁者",
+   "playlists": [
+    {
+     "label": "鏡花水月",
+     "url": "https://www.youtube.com/playlist?list=PLEdwntitoigA91V7oftc4aqFEoCEpiXA0"
+    }
+   ],
+   "id": "mirror-void",
+   "description": "黑色漩渦之中，鋼琴聲縈繞著彼岸花。古典、敘事、帶有戲劇張力的樂章在此流轉，是反思與沉澱的私密空間處理。"
+  },
+  {
+   "nameEn": "Paper Box World",
+   "name": "紙箱天地",
+   "underConstruction": false,
+   "audioPreviews": [],
+   "description": "紙箱遮住臉，是保護，也是孤單。\n是一場從黑暗到縫隙微光的旅程。\n\n在這裡，快樂消失、秘密被鎖進紙箱、回音在空房間裡迴盪。\n阿楞用低語、Rap 與碎裂的旋律，把「不想被看穿」的心境化成音樂。\n\n每一首歌，都是一張不同的紙箱表情：\n微笑、裂縫、靜止，甚至是崩壞。\n而在最後，縫隙中透出的那一道光，提醒著——\n即使被看不見，也仍然有人在聽。\n\n這是一張屬於孤獨者、夢遊者的專輯。\n給每一個「不想被看到，卻渴望被理解」的人。",
+   "character": {
+    "y": 18,
+    "width": 10,
+    "image": "/data/img/8230e18d4625d9d9.png",
+    "x": 19
+   },
+   "isArchive": false,
+   "hitArea": {
+    "x": 10,
+    "w": 18,
+    "h": 25,
+    "y": 5
+   },
+   "characterTitle": "慵懶紙箱人",
+   "videos": [
+    {
+     "title": "這世界瘋了 還是我瘋了",
+     "url": "https://youtu.be/b0x8PlkdLXg?si=jFxc3Tib_BqIQm_v"
+    },
+    {
+     "url": "https://youtu.be/d28z-4dFaw4?si=50Qx5UXlFEgY4som",
+     "title": "我的快樂不見了"
+    }
+   ],
+   "id": "paper-world",
+   "playlist": "",
+   "playlists": [
+    {
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjqyOnY1-Hr85gFSubC7nBI4&si=-mY9YM3kHLafcKkF",
+     "label": "不想被看到"
+    },
+    {
+     "label": "紙箱裡的低頻率",
+     "url": "https://youtube.com/playlist?list=PLR_snLD0DufYGVYhurzzLX9An-d0OBc-3&si=6ADmXSn1AkemFmTV"
+    },
+    {
+     "label": "阿愣的家",
+     "url": "https://www.youtube.com/@dobe2589"
+    },
+    {
+     "label": "社恐的賽博午夜",
+     "url": "https://www.youtube.com/playlist?list=PLR_snLD0DufbDoIjgMpo8bUrv57_TYSTl"
+    }
+   ],
+   "characterName": "阿愣",
+   "coverImage": "/data/img/c5fd98cf1b7ea5fd.webp"
+  },
+  {
+   "playlists": [
+    {
+     "label": "《靈魂重啟》",
+     "url": "https://www.youtube.com/playlist?list=PLepbmCqgDYdc"
+    }
+   ],
+   "nameEn": "Piano Isle",
+   "audioPreviews": [],
+   "underConstruction": false,
+   "coverImage": "/data/img/74048c660d5bb50d.webp",
+   "characterName": "HOPE",
+   "playlist": "",
+   "isArchive": false,
+   "name": "裂縫裡的鋼琴",
+   "description": "小小琴師指尖流淌出星河。古典鋼琴、純音樂、抒情敘事——每一個音符都是時光的標記，輕輕敲打心底最柔軟的角落。",
+   "character": {
+    "y": 58,
+    "image": "/data/img/35c1f634aeb21706.png",
+    "width": 11,
+    "x": 90
+   },
+   "hitArea": {
+    "w": 14,
+    "x": 80,
+    "h": 22,
+    "y": 48
+   },
+   "id": "piano-isle",
+   "videos": [
+    {
+     "title": "《虛空的迴響》",
+     "url": "https://youtu.be/YLyRueC7MIw"
+    },
+    {
+     "title": "《時空縫隙的鋼琴》",
+     "url": "https://youtu.be/2uTIHP395HA"
+    }
+   ]
+  },
+  {
+   "playlists": [
+    {
+     "label": "打破常規-劇場版",
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjrl6exiEs7H4TSztM8TPHho&si=4iNtoJ7DfjIeiLNp"
+    }
+   ],
+   "audioPreviews": [],
+   "playlist": "",
+   "nameEn": "Pure Utopia",
+   "videos": [
+    {
+     "url": "https://youtu.be/a9DMzTzVHHg?si=jSnyyxGfswWoK1sj",
+     "title": "預告片"
+    },
+    {
+     "title": "破聲",
+     "url": "https://youtu.be/fjftvRLcvCU?si=fl19fzCpU4PZ2mrJ"
+    }
+   ],
+   "description": "「錯誤，是這座城市唯一的死罪。但我們選擇成為那個致命的 Bug。」⚡️\n\n歡迎來到未來的「優托邦 (Utopia)」——一個不允許雜訊、情緒與偏差的完美世界。\n\n代號 HIKARI (光) 與 阿愣，兩個無法被系統定義的異常數據，即將聯手撕裂這片白色的死寂。這不只是一張音樂專輯，而是一場分為 11 個章節的視覺革命。\n\n【打破常規 BREAK THE NORM】劇場版音樂電影\n\n⚠️ 警告：本播放清單含有強烈的情緒波動與系統干擾，請戴上耳機，準備打破規則。",
+   "underConstruction": false,
+   "hitArea": {
+    "h": 18,
+    "y": 18,
+    "x": 55,
+    "w": 12
+   },
+   "coverImage": "",
+   "id": "pure-utopia",
+   "name": "純白烏托邦",
+   "isArchive": false,
+   "character": {
+    "x": 60,
+    "width": 10,
+    "image": "/data/img/35e13d035f4c74f1.png",
+    "y": 26
+   },
+   "characterTitle": "系統管理員",
+   "sceneImage": "/data/img/8e4763c59062ab19.webp",
+   "characterName": "Error Code"
+  },
+  {
+   "playlist": "",
+   "coverImage": "/data/img/115d6677d70f2b1e.webp",
+   "videos": [
+    {
+     "url": "https://youtu.be/z0xQ-ep1xNs?si=6HooFFqd0PTcRcnr",
+     "title": "西裝與傷痕"
+    },
+    {
+     "title": "我想找到自己",
+     "url": "https://youtu.be/AJT1K4ukuvI?si=wLjSsmIQokuQdz6V"
+    },
+    {
+     "url": "https://youtu.be/ntS79KerOiA?si=SK0zdb4MFI7e688Q",
+     "title": "我是凡人"
+    },
+    {
+     "title": "紙箱與野獸",
+     "url": "https://youtu.be/O8IdlnPU1gg"
+    }
+   ],
+   "nameEn": "Rock Jungle",
+   "name": "搖滾叢林",
+   "characterName": "SOUL",
+   "underConstruction": false,
+   "id": "rock-island",
+   "playlists": [
+    {
+     "url": "https://youtube.com/playlist?list=PLwJ_D_pKZbjoA-uWNfNjKwu3s-hVhkVcD&si=qNbkPyj4SE13wihP",
+     "label": "水泥叢林"
+    }
+   ],
+   "audioPreviews": [],
+   "character": {
+    "x": 12,
+    "image": "/data/img/1abf5a7d0914153c.png",
+    "width": 11,
+    "y": 56
+   },
+   "isArchive": false,
+   "description": "熱帶叢林深處，巨型音響轟鳴。在這裡只有節奏與呼喊——搖滾、金屬、龐克，所有不羈靈魂的歸處。",
+   "characterTitle": "搖滾瘋子",
+   "hitArea": {
+    "x": 5,
+    "w": 18,
+    "h": 22,
+    "y": 48
+   }
+  },
+  {
+   "character": {
+    "x": 35,
+    "image": "/data/img/f8f22b8d9c76bf9b.png",
+    "width": 12,
+    "y": 80
+   },
+   "isArchive": false,
+   "playlist": "",
+   "audioPreviews": [],
+   "videos": [
+    {
+     "url": "https://youtu.be/dwfvacGstDk",
+     "title": "影に咲く花"
+    },
+    {
+     "title": "忘却の詩",
+     "url": "https://youtu.be/h2iDi5QvjRA"
+    }
+   ],
+   "nameEn": "Sanzu River",
+   "characterTitle": "靈魂擺渡人",
+   "hitArea": {
+    "x": 28,
+    "w": 18,
+    "h": 22,
+    "y": 72
+   },
+   "description": "声にならなかった想いが、歌になる。\n\nここは、幽月（ゆうげつ）の音楽チャンネル。\n静けさの中で、あなたの傷にそっと寄り添う歌を。\n\n🎧 ヘッドフォンで聴くと、もっと近くに感じられます。\nあなたが沈黙していても——私は、ここにいる。\n\n歌聲，是未曾說出的記憶。\n\n這裡是【幽月 Yūgetsu】的音樂頻道。\n她唱出那些無法言說的痛，承接來自彼",
+   "name": "三途川",
+   "underConstruction": false,
+   "coverImage": "/data/img/aa6bcb09f71f603d.webp",
+   "characterName": "幽月",
+   "id": "sanzu-river",
+   "playlists": [
+    {
+     "url": "https://www.youtube.com/@YUGETSU",
+     "label": "幽月的頻道"
+    }
+   ]
+  },
+  {
+   "audioPreviews": [],
+   "underConstruction": true,
+   "playlists": [],
+   "hitArea": {
+    "y": 12,
+    "h": 18,
+    "w": 12,
+    "x": 34
+   },
+   "description": "封印於迷霧中的禁忌之地，紅瞳老者鎮守於此。奇詭、神祕、東方異色——只有命定之人才能窺見此地的旋律處理。",
+   "playlist": "",
+   "name": "電子江湖",
+   "videos": [],
+   "isArchive": false,
+   "nameEn": "Sealed Realm",
+   "character": {
+    "y": 20,
+    "x": 42,
+    "image": "/data/img/818378cbf7d4236b.png",
+    "width": 9
+   },
+   "coverImage": "",
+   "id": "sealed-realm",
+   "sceneImage": "/data/img/3f76c8fc9ef450ff.webp",
+   "characterName": "紅瞳守護者"
+  }
+ ],
+ "timeline": [
+  {
+   "tracks": [
+    "line-1779520529364"
+   ],
+   "order": 1,
+   "image": "/data/img/f7c97235487aafbe.webp",
+   "description": "戰火悲劇與殘酷的守護\n一切的起點在於那場無情的戰火與朧的犧牲",
+   "title": "戰火",
+   "id": "event-1779520551519",
+   "media": [
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/HixRVP2bvhk?si=nlCslW23mNFbgddj",
+     "title": "彼岸花"
+    },
+    {
+     "title": "朧",
+     "url": "https://youtu.be/ER2wcDXtx8o",
+     "type": "playlist"
+    }
+   ],
+   "type": "main",
+   "year": "A9D5",
+   "label": "幽月"
+  },
+  {
+   "image": "/data/img/6559f38dc160612c.webp",
+   "id": "event-1779521291634",
+   "tracks": [
+    "line-1779520529364"
+   ],
+   "type": "main",
+   "year": "A9E0",
+   "description": "幽月醒來後，以為朧的生命已經停止，在悲痛與無言中為他獻上了黑色的花束",
+   "order": 2,
+   "media": [
+    {
+     "url": "https://youtu.be/glkvt7u85HQ?si=BFIw_7wlI8IUH_4q",
+     "title": "黑色花束",
+     "type": "playlist"
+    }
+   ],
+   "label": "黑色花束",
+   "title": "留下的人"
+  },
+  {
+   "id": "event-1779521416231",
+   "title": "謊言與真相",
+   "parentId": "event-1779521291634",
+   "media": [
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/lh8WQQaI-sw?si=pnLzSFpprJHPwy_8",
+     "title": "黑之淚"
+    },
+    {
+     "title": "善意謊言",
+     "url": "https://youtu.be/fPXR4DOy7Zc?si=DCwhcsunrXs3ishG",
+     "type": "playlist"
+    }
+   ],
+   "description": "犧牲與救贖",
+   "order": 3,
+   "type": "branch",
+   "year": "A9E3",
+   "image": "/data/img/25b50c69578c0a0e.webp",
+   "tracks": [
+    "line-1779520529364"
+   ]
+  },
+  {
+   "media": [
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/lK8_HVHCjTk"
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/h2iDi5QvjRA"
+    }
+   ],
+   "parentId": "event-1779521291634",
+   "title": "無法傳達的聲音",
+   "year": "A9E6",
+   "type": "branch",
+   "image": "/data/img/70a48345addcdc06.webp",
+   "description": "我的聲音你聽得見嗎....",
+   "id": "event-1779521705641",
+   "order": 4,
+   "tracks": [
+    "line-1779520529364"
+   ]
+  },
+  {
+   "type": "main",
+   "year": "A9H1",
+   "id": "event-1779521799361",
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/8JUzP3eO-ns",
+     "type": "playlist"
+    }
+   ],
+   "description": "幽月成為失去感情的靈魂擺渡人，麻木地敲響冥府之鐘，但內心深處卻有著本能的模糊牽掛",
+   "title": "擺渡人",
+   "image": "/data/img/fe2822ab50043d77.webp",
+   "order": 5,
+   "tracks": [
+    "line-1779520529364"
+   ]
+  },
+  {
+   "tracks": [
+    "line-1779520529364"
+   ],
+   "image": "/data/img/4aeda01ea8800075.webp",
+   "type": "branch",
+   "year": "A9H1",
+   "order": 6,
+   "parentId": "event-1779521799361",
+   "media": [
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/fdPTGSGr8LI",
+     "title": ""
+    }
+   ],
+   "description": "幽月收到了這片花瓣，它化作了霧氣瀰漫的記憶房間中閃爍的微光\n。即使神明無法改寫離別，幽月仍將這搖曳的微光（花瓣）緊握在胸口，誓言將這不滅的火印在心中，不讓它熄滅",
+   "id": "event-1779521943781",
+   "title": "碎片"
+  },
+  {
+   "order": 10,
+   "description": "最初的聲音",
+   "id": "event-1778388857030",
+   "image": "/data/img/4a9c129dce559016.webp",
+   "tracks": [
+    "line-1779520874905"
+   ],
+   "type": "main",
+   "year": "B0A2",
+   "title": "末日之後的少女",
+   "media": [
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/6lUF8hYCiI8",
+     "title": "末日之後"
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "image": "/data/img/480931817883dae5.webp",
+   "description": "在末日尋找光",
+   "title": "Hikari",
+   "parentId": "event-1778388857030",
+   "id": "event-1778391925459",
+   "media": [
+    {
+     "type": "playlist",
+     "url": "https://www.youtube.com/playlist?list=PLwJ_D_pKZbjqX_kX8pATkx7AfLdO7djSk",
+     "title": "尋找"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/Q9ghtQnhvLE",
+     "type": "playlist"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/RWcDJ_JWzv4",
+     "title": ""
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/Nm4M5UasSCY"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/k4JTSDQwhuo",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/qhwuG2KVsQY",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/rr8vzVcf7X8",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/rT4zvDXVph4",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/HzQmAqU87Oc",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/s5GFTufNyow",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/scEIWjr9qsg",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/8dwfC7xeA3g"
+    },
+    {
+     "url": "https://youtu.be/VD0PJhC_7wE",
+     "title": "",
+     "type": "playlist"
+    }
+   ],
+   "type": "branch",
+   "year": "B0A3",
+   "label": "Hikari"
+  },
+  {
+   "parentId": "event-1778388857030",
+   "tracks": [
+    "line-1779520874905",
+    "line-1779520529364"
+   ],
+   "order": 12,
+   "image": "/data/img/4c7bb0337f1763b6.webp",
+   "title": "碎裂的鏡子",
+   "id": "event-1778392900946",
+   "year": "B0A7",
+   "type": "main",
+   "description": "一切故事的開端",
+   "label": "雲外鏡",
+   "media": [
+    {
+     "title": "雲外鏡",
+     "url": "https://youtu.be/inybWAOtbKg",
+     "type": "playlist"
+    }
+   ]
+  },
+  {
+   "id": "event-1778393190791",
+   "title": "鏡中世界",
+   "media": [
+    {
+     "url": "https://youtu.be/0ChPdM4tsYs",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/-ZsCBbngjF0",
+     "title": ""
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/_pJaAtZ4GDQ",
+     "type": "playlist"
+    }
+   ],
+   "description": "✨ FreeSoul Music 音樂宇宙，完整劇情線整理 ✨\n《鏡中世界》——這是一切的起源故事。\n\n為什麼少女要踏入鏡中？為什麼男孩要躲進紙箱？\n這裡沒有魔法，只有迷失的靈魂。在這個如同《綠野仙蹤》般的奇異空間裡，少女、男孩、玩具與貓咪組成了一支尋找真相的隊伍。",
+   "order": 12,
+   "year": "B0A7",
+   "type": "main",
+   "image": "/data/img/5ba8ae0db316dc4e.webp",
+   "tracks": [
+    "line-1779520874905"
+   ]
+  },
+  {
+   "description": "隨著藍色花辦進入鏡中..",
+   "type": "main",
+   "year": "B0A7",
+   "tracks": [
+    "line-1779520529364"
+   ],
+   "image": "/data/img/36cd62a8de66e5f2.webp",
+   "order": 12,
+   "id": "event-1779523289836",
+   "media": [
+    {
+     "url": "https://youtu.be/dwfvacGstDk",
+     "type": "playlist",
+     "title": "影に咲く花"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/gIHbaJjIQHk",
+     "title": "君のそばに "
+    }
+   ],
+   "title": "影に咲く花"
+  },
+  {
+   "description": "是她卻不是他..",
+   "id": "event-1779523553521",
+   "year": "B0A7",
+   "type": "branch",
+   "order": 12,
+   "media": [
+    {
+     "title": "鏡中花",
+     "url": "https://youtu.be/L2h2Bmatkoc",
+     "type": "playlist"
+    }
+   ],
+   "parentId": "event-1779523289836",
+   "tracks": [
+    "line-1779520529364"
+   ],
+   "title": "光?",
+   "image": "/data/img/6d3c66347ec68bfa.webp"
+  },
+  {
+   "type": "branch",
+   "year": "B0A8",
+   "id": "event-1778393432141",
+   "image": "/data/img/33b2351710c5314e.webp",
+   "order": 13,
+   "label": "阿愣初登場",
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/v2dnINFYO0A",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/u7WAfxCNosg",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/Nf1FXT-ELmE",
+     "type": "playlist"
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/EqKrh8E1Tug"
+    }
+   ],
+   "parentId": "event-1778393190791",
+   "description": "在這裡，快樂消失、秘密被鎖進紙箱、回音在空房間裡迴盪。\n阿愣用低語、Rap 與碎裂的旋律，把「不想被看穿」的心境化成音樂。\n\n每一首歌，都是一張不同的紙箱表情：\n微笑、裂縫、靜止，甚至是崩壞。\n而在最後，縫隙中透出的那一道光，提醒著——\n即使被看不見，也仍然有人在聽。",
+   "title": "紙箱男孩"
+  },
+  {
+   "title": "鏡中旅途",
+   "parentId": "event-1778393190791",
+   "description": "Hikari與阿愣跟著白貓踏上未知的旅途",
+   "media": [
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/wn6Vl-aCc70"
+    },
+    {
+     "url": "https://youtu.be/d28z-4dFaw4",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/p7PmNiV701Q"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/bAcNQBMMTAY",
+     "type": "playlist"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/8qqLZBuEVNE",
+     "title": ""
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/23CuqxCQpZY"
+    }
+   ],
+   "label": "尋找答案",
+   "order": 14,
+   "image": "/data/img/73adcbe60517b8dd.webp",
+   "id": "event-1778393727897",
+   "type": "branch",
+   "year": "B0A8"
+  },
+  {
+   "parentId": "event-1778393190791",
+   "order": 14,
+   "image": "/data/img/1a28c3fccd754f7c.webp",
+   "title": "記憶?",
+   "description": "這個玩具是?",
+   "year": "B0A8",
+   "type": "branch",
+   "label": "喃喃",
+   "media": [
+    {
+     "url": "https://youtu.be/67xpPj5AtFE",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/JFyPx9ChpTE"
+    }
+   ],
+   "id": "event-1778394185358"
+  },
+  {
+   "title": "我是誰?",
+   "label": "質疑",
+   "description": "我真的存在嗎",
+   "media": [
+    {
+     "url": "https://youtu.be/a0eQjlkFqYU",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/TelOTqNUiec",
+     "title": ""
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/r5jeMJlGxqw",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/vhhv7JfFhok"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/lUll6C62xZs"
+    }
+   ],
+   "parentId": "event-1778393190791",
+   "id": "event-1778394317989",
+   "order": 15,
+   "year": "B0A8",
+   "type": "branch",
+   "image": "/data/img/cf2f6896c256a968.webp"
+  },
+  {
+   "image": "/data/img/350c134ea60cf2b9.webp",
+   "description": "尋找出\"我\"的存在",
+   "parentId": "event-1778393190791",
+   "year": "B0A9",
+   "type": "branch",
+   "order": 16,
+   "media": [
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/kQPNmOhpXII"
+    },
+    {
+     "url": "https://youtu.be/XSs2Go9mcPg",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/EWmseVKSQ1E",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/qi9K9WRotbs"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/95DMFYFlgTA",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/if2RnK7sz1o",
+     "type": "playlist"
+    }
+   ],
+   "id": "event-1778394499167",
+   "title": "我"
+  },
+  {
+   "media": [
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/RDV3Vu2xKas"
+    }
+   ],
+   "type": "branch",
+   "year": "B0B0",
+   "title": "真相",
+   "id": "event-1778394694227",
+   "image": "/data/img/83205241ebf08194.webp",
+   "parentId": "event-1778393190791",
+   "description": "原來",
+   "order": 17
+  },
+  {
+   "id": "event-1778395251536",
+   "title": "時間不說話",
+   "media": [
+    {
+     "url": "https://youtu.be/BruhZGrZZfg",
+     "type": "playlist",
+     "title": ""
+    }
+   ],
+   "parentId": "event-1778395036908",
+   "description": "只有阿愣的世界",
+   "year": "B0B2",
+   "type": "branch",
+   "order": 18,
+   "image": "/data/img/0e16f15b318883a7.webp"
+  },
+  {
+   "type": "main",
+   "year": "B0B1",
+   "tracks": [
+    "line-1779520874905"
+   ],
+   "image": "/data/img/55f550993007d64e.webp",
+   "order": 19,
+   "id": "event-1778395036908",
+   "description": "阿愣等著光的出現",
+   "media": [
+    {
+     "type": "playlist",
+     "title": "停止的那一秒",
+     "url": "https://youtu.be/3VJMAG56Ix4"
+    },
+    {
+     "type": "playlist",
+     "title": "靜止的笑",
+     "url": "https://youtu.be/jdENLmXpcGk"
+    }
+   ],
+   "title": "宇宙開端"
+  },
+  {
+   "id": "event-1778395346981",
+   "media": [
+    {
+     "title": "流動的現在",
+     "type": "playlist",
+     "url": "https://youtu.be/Uy1K09U7wUM"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/g6vvXIxlUQA",
+     "title": "月光共振"
+    }
+   ],
+   "parentId": "event-1778395036908",
+   "type": "branch",
+   "year": "B0B6",
+   "title": "代碼之中",
+   "image": "/data/img/ace1afb4cafb2ad9.webp",
+   "description": "Hikari..頻率連接",
+   "order": 19
+  },
+  {
+   "image": "/data/img/159dc7d29246a80a.webp",
+   "id": "event-1778395482746",
+   "tracks": [
+    "line-1779520874905"
+   ],
+   "year": "B0C5",
+   "type": "main",
+   "order": 20,
+   "media": [
+    {
+     "url": "https://youtu.be/gN-JpR0xPMM",
+     "type": "playlist",
+     "title": "快轉的人生"
+    }
+   ],
+   "title": "光的碎片",
+   "description": "白貓的出現\n讓阿愣看到了希望\n阿愣開始收集屬於光的碎片"
+  },
+  {
+   "year": "B0C5",
+   "type": "branch",
+   "label": "12到陰影",
+   "id": "event-1778395905558",
+   "media": [
+    {
+     "url": "https://youtu.be/ULmkSqOmmiQ",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/Iqqu9mALnPw",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/Jh5owdqVnx0",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/Oq__41vVcng",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/4Hy6clbmu2g"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/5wdpTxvGFUI",
+     "title": ""
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/eIRVMBDs-2o"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/95xxF7NnhzQ",
+     "title": ""
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/8bqCtmb7qzI"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/QwGMT0BQ2do",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "type": "playlist",
+     "url": "https://youtu.be/EVsgKFP3p9c"
+    },
+    {
+     "url": "https://youtu.be/OH1LijXGHPE",
+     "type": "playlist",
+     "title": ""
+    }
+   ],
+   "parentId": "event-1778395482746",
+   "title": "共鳴的靈魂",
+   "image": "/data/img/20e005b5cf739e1d.webp",
+   "order": 21,
+   "description": "光的聲音傳遞給每個自由的靈魂們"
+  },
+  {
+   "tracks": [
+    "line-1779520874905"
+   ],
+   "order": 22,
+   "description": "FreeSoul宇宙開啟",
+   "id": "event-1778396271761",
+   "image": "/data/img/8f5bbe02343348a1.webp",
+   "type": "main",
+   "year": "B0C6",
+   "title": "第零軌",
+   "media": [
+    {
+     "url": "https://youtu.be/4Zf5HbGNEtQ",
+     "type": "playlist",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "event-1789295527063",
+   "year": "B0C7",
+   "title": "水泥叢林",
+   "description": "SOUL回歸",
+   "type": "main",
+   "order": 23,
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/z0xQ-ep1xNs",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/dGDssncCu98",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://www.youtube.com/watch?v=O8IdlnPU1gg",
+     "type": "playlist"
+    }
+   ],
+   "tracks": [
+    "line-1789295369903"
+   ],
+   "image": "/data/img/b910f8f2979466bc.webp"
+  },
+  {
+   "id": "event-1789295528159",
+   "year": "B0D0",
+   "title": "BUG?",
+   "description": "抓到了!!",
+   "type": "main",
+   "order": 24,
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/kt1MLDf6ZBc",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/-nH0EZD7a9I",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/HvhGj2zcbvo",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/q6x88VlA-9w",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/mUbEPtg2Vbc",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/8cCS5AwmNLc",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/2QL4T1xbL1A",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/hUIhIZ1gl54",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/P6hUTR394yI",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/KLkWp5LZLH4",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/uGV2GFD46Q8",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/UUrsY4nHInA",
+     "type": "playlist"
+    }
+   ],
+   "tracks": [
+    "line-1789295369903"
+   ],
+   "image": "/data/img/39a8dafcd1b8e1e2.webp"
+  },
+  {
+   "id": "event-1789295321737",
+   "year": "B0D1",
+   "title": "故事館開張",
+   "description": "Voice回歸",
+   "type": "main",
+   "order": 25,
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/N_XH743TB64",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/KoIfVBtxLqo",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/YgLXsZgneJo",
+     "type": "playlist"
+    }
+   ],
+   "tracks": [
+    "line-1789295369903"
+   ],
+   "image": "/data/img/58acd695de2ba7e5.webp"
+  },
+  {
+   "id": "event-1789295106862",
+   "year": "B0C8",
+   "title": "月に還る日",
+   "description": "幽月回歸",
+   "type": "main",
+   "order": 26,
+   "media": [
+    {
+     "title": "",
+     "url": "https://youtu.be/LpqhaAO88ao",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/jAsrEB1PqNc",
+     "type": "playlist"
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/9_GGbzpW1SU",
+     "type": "playlist"
+    }
+   ],
+   "tracks": [
+    "line-1789295369903"
+   ],
+   "image": "/data/img/b67b80b7575d0d43.webp"
+  },
+  {
+   "id": "event-1778414506041",
+   "parentId": "event-1778396271761",
+   "type": "main",
+   "order": 27,
+   "image": "/data/img/501c6668617cd806.webp",
+   "media": [
+    {
+     "url": "https://youtu.be/eIlikRNjAI4",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "url": "https://youtu.be/fjftvRLcvCU",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "title": "",
+     "url": "https://youtu.be/FQgGXKzzbPg",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/L1powdQBoDs",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/Nv_fAkHUhgo"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/uGsEZS3OOro",
+     "title": ""
+    },
+    {
+     "url": "https://youtu.be/a4_1Tf1e6-Y",
+     "type": "playlist",
+     "title": ""
+    },
+    {
+     "type": "playlist",
+     "title": "",
+     "url": "https://youtu.be/aNn9lvhSbcs"
+    },
+    {
+     "url": "https://youtu.be/VwoxryYk-3A",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "url": "https://youtu.be/1SmYxNREe8k",
+     "title": "",
+     "type": "playlist"
+    },
+    {
+     "type": "playlist",
+     "url": "https://youtu.be/_LjpgIql590",
+     "title": ""
+    }
+   ],
+   "label": "劇場版",
+   "tracks": [
+    "line-1779520874905"
+   ],
+   "title": "打破常規",
+   "year": "B0D6",
+   "description": "阿愣終於找到了光\n但...."
+  }
+ ],
+ "mainLines": [
+  {
+   "id": "line-1779520874905",
+   "name": "鏡中世界",
+   "color": "#1f77ea",
+   "order": 1
+  },
+  {
+   "order": 2,
+   "name": "鏡花水月",
+   "color": "#a855f7",
+   "id": "line-1779520529364"
+  },
+  {
+   "id": "line-1789295369903",
+   "name": "Free Soul 第一軌",
+   "color": "#55ecf7",
+   "order": 3
+  }
+ ],
+ "singers": [
+  {
+   "order": 0,
+   "description": "躲在紙箱裡的社恐",
+   "avatarUrl": "/data/img/6071347c68408cf1.webp",
+   "name": "阿愣",
+   "nameEn": "Arlen",
+   "id": "singer-paper"
+  },
+  {
+   "id": "singer-utopia",
+   "name": "光",
+   "nameEn": "Hikari",
+   "description": "成為代碼的少女",
+   "avatarUrl": "/data/img/dac3d5d1eebb4123.webp",
+   "order": 2
+  },
+  {
+   "description": "穿著西裝的搖滾猩猩",
+   "id": "singer-rock",
+   "nameEn": "SOUL",
+   "order": 4,
+   "name": "SOUL",
+   "avatarUrl": "/data/img/099a25c366980da0.webp"
+  },
+  {
+   "avatarUrl": "/data/img/df6bdb4f1de7e5f3.webp",
+   "name": "Voice",
+   "nameEn": "Voice",
+   "id": "singer-bar",
+   "description": "故事館的主人.聽說他的聲音來自現實",
+   "order": 5
+  },
+  {
+   "name": "SHADOW",
+   "avatarUrl": "/data/img/3d1dbe9f67b1bd6d.webp",
+   "id": "singer-headphone",
+   "description": "",
+   "nameEn": "SHADOW",
+   "order": 7
+  },
+  {
+   "order": 8,
+   "id": "singer-piano",
+   "description": "",
+   "avatarUrl": "/data/img/5e31ed0e575f6474.webp",
+   "name": "HOPE",
+   "nameEn": "HOPE"
+  },
+  {
+   "avatarUrl": "/data/img/6017b1c721ebdc34.webp",
+   "nameEn": "Yuugetsu",
+   "description": "靜臥在「三途川」彼岸花海與扁舟之上的少女。訴說著縹緲、哀愁與思念的東方古風。",
+   "order": 10,
+   "id": "singer-sanzu",
+   "name": "幽月"
+  },
+  {
+   "order": 11,
+   "description": "穿梭在「壞軌區」街頭主宰系統節奏的駭客。釋放電子搖滾與嘻哈的爆裂能量。",
+   "id": "singer-broken",
+   "avatarUrl": "/data/img/ae6361830cc1acdb.webp",
+   "name": "天邪鬼",
+   "nameEn": ""
+  },
+  {
+   "name": "朧",
+   "id": "singer-1783257656382",
+   "avatarUrl": "/data/img/01913377589bd5bd.webp",
+   "order": 12,
+   "nameEn": "Oboro",
+   "description": "鏡中人"
+  },
+  {
+   "id": "singer-1783258625202",
+   "order": 13,
+   "avatarUrl": "/data/img/b375af7fc27f553d.png",
+   "description": "FreeSoul Music工作室合輯",
+   "nameEn": "FreeSoul Music",
+   "name": "FreeSoul Music"
+  }
+ ],
+ "albums": [
+  {
+   "id": "album-1783257751296",
+   "order": 0,
+   "title": "尋找",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/3byghzmGJuPZizQySizBd6?utm_source=generator&theme=0",
+   "releaseDate": "2026-07-05",
+   "description": "Hikari個人首張專輯",
+   "singerId": "singer-utopia",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028cc9b19a218d6eeaa88dbe19"
+  },
+  {
+   "id": "album-1783258128050",
+   "singerId": "singer-utopia",
+   "title": "那些被遺忘的聲音",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d78c05c067caf258d89c3294",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/11hzje9S1UuE0szvcizJoi?utm_source=generator&theme=0",
+   "releaseDate": "2025-07-01",
+   "description": "那些被遺忘的聲音",
+   "order": 1
+  },
+  {
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/74oJEOIiTibRLB96O9PrHe?utm_source=generator&theme=0",
+   "releaseDate": "2025-08-12",
+   "title": "《鏡中世界》光 Hikari -MOV.II",
+   "id": "album-1783258233358",
+   "order": 2,
+   "singerId": "singer-utopia",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a7039a118d786349c6a7c8aa",
+   "description": "《鏡中世界》光 Hikari -MOV.II"
+  },
+  {
+   "id": "album-1783258291085",
+   "singerId": "singer-piano",
+   "title": "《沉默》| HOPE",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b3f0d0358b72e6181029c404",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/56pndw7oDYw2dc9l26MKW6?utm_source=generator&theme=0",
+   "releaseDate": "2025-08-09",
+   "description": "《沉默》",
+   "order": 3
+  },
+  {
+   "id": "album-1783258337540",
+   "singerId": "singer-sanzu",
+   "title": "影に咲く花 | 幽月YUGETSU",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02274140aaad359aceb7975079",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/7JbNZOssT9CxnTkG87o5Pn?utm_source=generator&theme=0",
+   "releaseDate": "2025-07-31",
+   "description": "影に咲く花 ",
+   "order": 4
+  },
+  {
+   "id": "album-1783258387708",
+   "singerId": "singer-headphone",
+   "title": "《無聲枷鎖》| Shadow",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025fb968d233cf77e481a48726",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/0hskrMgPQuOiiWgQRxB2pd?utm_source=generator&theme=0",
+   "releaseDate": "2025-08-25",
+   "description": "《無聲枷鎖》",
+   "order": 5
+  },
+  {
+   "id": "album-1783258430787",
+   "singerId": "singer-paper",
+   "title": "《不想被看到》| 阿楞",
+   "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e08d40b13071d3ca7ebc2672",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/40ixreuxdWGpKVzdWshAwc?utm_source=generator&theme=0",
+   "releaseDate": "2025-09-07",
+   "description": "《不想被看到》",
+   "order": 6
+  },
+  {
+   "id": "album-1783258482372",
+   "singerId": "singer-paper",
+   "title": "紙箱裡的低頻率-阿愣",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0240461c4dae8033d8b5004037",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/5EEfJmRdrkM7E5MaT0ztBQ?utm_source=generator&theme=0",
+   "releaseDate": "2026-01-06",
+   "description": "紙箱裡的低頻率",
+   "order": 7
+  },
+  {
+   "id": "album-1783258517976",
+   "singerId": "singer-1783257656382",
+   "title": "鏡花水月Unattainable Beauty | 朧Oboro",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a69d3aa8cb6857dc068acbfd",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/33i6yLrAHZrEPksA1V97FP?utm_source=generator&theme=0",
+   "releaseDate": "2026-03-31",
+   "description": "鏡花水月Unattainable Beauty",
+   "order": 8
+  },
+  {
+   "id": "album-1783258565060",
+   "singerId": "singer-rock",
+   "title": "水泥叢林Concrete Jungle | SOUL",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027d1956a0e3da59e4f828acb0",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/6B6f0NMG2vDVm0eWjlWHyX?utm_source=generator&theme=0",
+   "releaseDate": "2026-05-13",
+   "description": "水泥叢林Concrete Jungle",
+   "order": 9
+  },
+  {
+   "id": "album-1783258567257",
+   "singerId": "singer-bar",
+   "title": "VOICE 故事館 The Story House",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ed258ce291575ea232959067",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/2KHaq9Wfeqox5aZKKkd86K?utm_source=generator&theme=0",
+   "releaseDate": "2026-06-29",
+   "description": "VOICE 故事館 The Story House",
+   "order": 10
+  },
+  {
+   "id": "album-1783258750490",
+   "singerId": "singer-1783258625202",
+   "title": "《鏡中世界》Hikari & Arlen -MOV.II-2 | 靈魂撞擊",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028ae05e523770a21d48452c85",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/47hv34PLUp2CYP3USMyc4g?utm_source=generator&theme=0",
+   "releaseDate": "2025-11-09",
+   "description": "《鏡中世界》Hikari & Arlen -MOV.II-2 | 靈魂撞擊",
+   "order": 11
+  },
+  {
+   "id": "album-1783258751728",
+   "singerId": "singer-1783258625202",
+   "title": "打破常規《FreeSoul Music》",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f69dd0528ccc3e3b766b3dc8",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/4r9hU1T1n5xnObviY7l0b5?utm_source=generator&theme=0",
+   "releaseDate": "2026-02-26",
+   "description": "打破常規《FreeSoul Music》",
+   "order": 12
+  },
+  {
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/240qCupMgnYov9l8aljuMv?utm_source=generator&theme=0",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029446bc5bf00f2cb63b79745f",
+   "title": "《鏡中世界》Hikari & Arlen -MOV.II-3 | 我",
+   "singerId": "singer-utopia",
+   "id": "album-1784646538651",
+   "description": "我",
+   "order": 13,
+   "releaseDate": "2026-06-08"
+  },
+  {
+   "id": "album-1789294873522",
+   "singerId": "singer-broken",
+   "title": "【壞軌區 Bad Sector】",
+   "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0230d4ea00a78aab5489a2e522",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/1dW1LzbN90VLT0vGriVOnI?utm_source=generator&theme=0",
+   "releaseDate": "2026-08-26",
+   "description": "FreeSoul Music 音樂宇宙 —— 最狂 Bug 實體化！天邪鬼首張個人專輯【壞軌區 Bad Sector】正式上線。\n\n老闆以為開個企劃、出張專輯，就能把天邪鬼乖乖困在錄音室裡？太天真了。\n這首《歡迎來到壞軌區》是這場狂歡的序曲。天邪鬼直接在 FreeSoul 伺服器最深處，硬生生挖出了一個防毒軟體進不來、悲劇腳本寫不到的「404 烏托邦」。\n\n把理智線剪斷，把邏輯都粉碎。這裡是完美宇宙裡最驕傲的犯罪。\n找個舒服的位子坐下，扣好安全帶。因為接下來的每一首歌，都會讓這破系統的處理器燃、燒、殆、盡！💥",
+   "order": 14
+  },
+  {
+   "id": "album-1789294968338",
+   "singerId": "singer-utopia",
+   "title": "《鏡中世界》Hikari & Arlen -MOV.II-4 | 時間不說話",
+   "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027658a6d5e71511c9a10421a1",
+   "spotifyEmbedUrl": "https://open.spotify.com/embed/album/7D9jN0A09Br3HsKwiLvKax?utm_source=generator&theme=0",
+   "releaseDate": "2026-07-18",
+   "description": "說明此專輯的音樂背景...",
+   "order": 15
+  }
+ ],
+ "gameDevlogs": []
+}
