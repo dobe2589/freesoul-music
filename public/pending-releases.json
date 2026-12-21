@@ -1,7 +1,10 @@
 {
- "checkedAt": "2026-12-15T12:21:12.399Z",
+ "checkedAt": "2026-12-21T07:20:50.181Z",
  "albumsSince": "2026-06-18",
- "errors": [],
+ "errors": [
+  "YouTube @Free-SoulMusic: HTTP 503",
+  "YouTube @dobe2589: HTTP 503"
+ ],
  "items": [
   {
    "key": "yt_LrkNB7rusV4",
