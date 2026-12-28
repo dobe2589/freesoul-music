@@ -1,11 +1,44 @@
 {
- "checkedAt": "2026-12-21T07:20:50.181Z",
+ "checkedAt": "2026-12-28T08:14:47.804Z",
  "albumsSince": "2026-06-18",
- "errors": [
-  "YouTube @Free-SoulMusic: HTTP 503",
-  "YouTube @dobe2589: HTTP 503"
- ],
+ "errors": [],
  "items": [
+  {
+   "key": "yt_tp37dk9FjLo",
+   "type": "devlog",
+   "title": "《紙箱人X製作日誌》持續爆肝..進度87%",
+   "url": "https://www.youtube.com/watch?v=tp37dk9FjLo",
+   "image": "https://i.ytimg.com/vi/tp37dk9FjLo/mqdefault.jpg",
+   "date": "2026-12-26",
+   "source": "YouTube @dobe2589"
+  },
+  {
+   "key": "yt_kxFQqwKcXBw",
+   "type": "video",
+   "title": "《阮猶原佇遮》台語版｜帶著傷，一步一步繼續行｜紙箱人X OST【FreeSoul Music】",
+   "url": "https://www.youtube.com/watch?v=kxFQqwKcXBw",
+   "image": "https://i.ytimg.com/vi/kxFQqwKcXBw/mqdefault.jpg",
+   "date": "2026-12-24",
+   "source": "YouTube @Free-SoulMusic"
+  },
+  {
+   "key": "yt_YEYmKDZ-NBM",
+   "type": "video",
+   "title": "《無聲的抗議》台語版｜愈安靜，愈大聲｜紙箱人X OST【FreeSoul Music】",
+   "url": "https://www.youtube.com/watch?v=YEYmKDZ-NBM",
+   "image": "https://i.ytimg.com/vi/YEYmKDZ-NBM/mqdefault.jpg",
+   "date": "2026-12-21",
+   "source": "YouTube @Free-SoulMusic"
+  },
+  {
+   "key": "yt_WwP586iPfZ4",
+   "type": "video",
+   "title": "《回來看我一下》台語版｜轉來看阮一下，阮猶原佇遮｜紙箱人X OST【FreeSoul Music】",
+   "url": "https://www.youtube.com/watch?v=WwP586iPfZ4",
+   "image": "https://i.ytimg.com/vi/WwP586iPfZ4/mqdefault.jpg",
+   "date": "2026-12-17",
+   "source": "YouTube @Free-SoulMusic"
+  },
   {
    "key": "yt_LrkNB7rusV4",
    "type": "video",
