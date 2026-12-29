@@ -6,18 +6,19 @@
 import { useState, useEffect, useMemo, memo, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LocationData } from './constants';
-import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History, Gamepad2 } from 'lucide-react';
+import { X, Youtube, Music, ExternalLink, Star, Shield, ChevronLeft, Disc, History, Gamepad2, BookOpen } from 'lucide-react';
 import Cover from './components/Cover';
 import Timeline from './components/Timeline';
 import SingerAlbums from './components/SingerAlbums';
 import GamePage from './components/GamePage';
+import JianghuPage from './components/JianghuPage';
 import { getDirectImageUrl } from './lib/imageUrl';
 import { useSiteData } from './lib/useSiteData';
 
 // Loaded only when opened, so visitors never download the admin page or Firebase.
 const Admin = lazy(() => import('./components/Admin'));
 
-type View = 'cover' | 'map' | 'timeline' | 'singerAlbums' | 'game';
+type View = 'cover' | 'map' | 'timeline' | 'singerAlbums' | 'game' | 'jianghu';
 
 // Each page has its own address, so the browser's back button works
 // and any page can be shared as a link.
@@ -27,7 +28,11 @@ const VIEW_HASH: Record<View, string> = {
   timeline: '#timeline',
   singerAlbums: '#albums',
   game: '#game',
+  jianghu: '#jianghu',
 };
+
+// Islands that have a page of their own.
+const LOCATION_PAGE: Record<string, View | undefined> = { 'sealed-realm': 'jianghu' };
 
 function viewFromHash(hash: string): View {
   const match = (Object.keys(VIEW_HASH) as View[]).find(v => VIEW_HASH[v] && VIEW_HASH[v] === hash);
@@ -73,8 +78,8 @@ export default function App() {
   const goToMap = () => navigate('map');
   const goToCover = () => navigate('cover');
 
-  // The game page is self-contained, so it doesn't wait for the database.
-  if (!loaded && view !== 'game') {
+  // These pages are self-contained, so they don't wait for the site data.
+  if (!loaded && view !== 'game' && view !== 'jianghu') {
     return <LoadingScreen />;
   }
 
@@ -96,6 +101,7 @@ export default function App() {
               onEnterTimeline={() => navigate('timeline')}
               onEnterAlbums={() => navigate('singerAlbums')}
               onEnterGame={() => navigate('game')}
+              onEnterJianghu={() => navigate('jianghu')}
             />
           </motion.div>
         ) : view === 'timeline' ? (
@@ -117,6 +123,16 @@ export default function App() {
             transition={{ duration: 0.4 }}
           >
             <GamePage onBack={() => navigate('map')} />
+          </motion.div>
+        ) : view === 'jianghu' ? (
+          <motion.div
+            key="jianghu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <JianghuPage onBack={() => navigate('map')} />
           </motion.div>
         ) : view === 'singerAlbums' ? (
           <motion.div
@@ -173,6 +189,14 @@ export default function App() {
               >
                 <Gamepad2 size={16} className="hidden sm:block text-amber-300" />
                 <span className="text-[11px] tracking-normal sm:tracking-widest lg:tracking-[0.2em] font-black uppercase">紙箱人X<span className="hidden lg:inline"> · Game</span></span>
+              </button>
+
+              <button 
+                onClick={() => navigate('jianghu')}
+                className="flex items-center gap-2 px-3 sm:px-4 lg:px-5 py-2.5 bg-white/85 hover:bg-white border border-white rounded-full transition-all text-neutral-900 font-black shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] lg:scale-105 active:scale-95 cursor-pointer"
+              >
+                <BookOpen size={16} className="hidden sm:block text-teal-700" />
+                <span className="text-[11px] tracking-normal sm:tracking-widest lg:tracking-[0.2em] font-black">電子江湖</span>
               </button>
             </div>
 
@@ -423,7 +447,14 @@ export default function App() {
       {/* Modals & Overlays */}
       <AnimatePresence>
         {selectedLocation && (
-          <Modal location={selectedLocation} onClose={() => setSelectedLocation(null)} />
+          <Modal
+            location={selectedLocation}
+            onClose={() => setSelectedLocation(null)}
+            onOpenPage={LOCATION_PAGE[selectedLocation.id] && (() => {
+              setSelectedLocation(null);
+              navigate(LOCATION_PAGE[selectedLocation.id]!);
+            })}
+          />
         )}
         {showAdmin && (
           <Suspense fallback={null}><Admin onClose={() => setShowAdmin(false)} /></Suspense>
@@ -433,7 +464,7 @@ export default function App() {
   );
 }
 
-function Modal({ location, onClose }: { location: LocationData, onClose: () => void }) {
+function Modal({ location, onClose, onOpenPage }: { location: LocationData, onClose: () => void, onOpenPage?: () => void }) {
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -515,6 +546,15 @@ function Modal({ location, onClose }: { location: LocationData, onClose: () => v
               </p>
               
               <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                {onOpenPage && (
+                  <button
+                    onClick={onOpenPage}
+                    className="inline-flex items-center gap-3 bg-accent px-8 py-4 rounded-lg text-black font-bold tracking-widest shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all active:scale-95 cursor-pointer"
+                  >
+                    <BookOpen className="w-5 h-5" />
+                    進入{location.name}專頁
+                  </button>
+                )}
                 {(!location.playlists || location.playlists.length === 0) && location.playlist && (
                   <a 
                     href={location.playlist} 

@@ -12,6 +12,7 @@ interface CoverProps {
   onEnterTimeline?: () => void;
   onEnterAlbums?: () => void;
   onEnterGame?: () => void;
+  onEnterJianghu?: () => void;
 }
 
 const DEFAULT_SOCIALS = [
@@ -21,7 +22,7 @@ const DEFAULT_SOCIALS = [
   { name: 'TikTok', url: 'https://www.tiktok.com/@freesoul_music?is_from_webapp=1&sender_device=pc' },
 ];
 
-const Cover: React.FC<CoverProps> = ({ locations, config, onEnter, onEnterTimeline, onEnterAlbums, onEnterGame }) => {
+const Cover: React.FC<CoverProps> = ({ locations, config, onEnter, onEnterTimeline, onEnterAlbums, onEnterGame, onEnterJianghu }) => {
   const [hoveredPanel, setHoveredPanel] = useState<string | null>(null);
   const [cycleIndex, setCycleIndex] = useState(0);
   const [selectedCharacter, setSelectedCharacter] = useState<LocationData | null>(null);
@@ -317,6 +318,7 @@ const Cover: React.FC<CoverProps> = ({ locations, config, onEnter, onEnterTimeli
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
+            className="text-center"
           >
             <button 
               onClick={onEnter}
@@ -325,16 +327,27 @@ const Cover: React.FC<CoverProps> = ({ locations, config, onEnter, onEnterTimeli
                <div className="absolute inset-0 bg-white/5 border border-white/10 group-hover:bg-white/10 group-hover:border-white/40 transition-all skew-x-[-15deg]" />
                <span className="relative z-10 text-white font-bold tracking-[0.4em] uppercase text-[10px] md:text-xs">Enter Music Studio</span>
             </button>
+            <div className="mt-3 md:mt-4 flex flex-wrap items-center justify-center gap-2">
+            {onEnterJianghu && (
+              <button
+                onClick={onEnterJianghu}
+                className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white border border-white shadow-[0_0_18px_rgba(34,211,238,0.45)] transition-all cursor-pointer"
+              >
+                <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-teal-700 text-white">NEW</span>
+                <span className="text-neutral-900 font-bold tracking-[0.2em] text-[10px] md:text-xs">電子江湖 每週一四解封</span>
+              </button>
+            )}
             {onEnterGame && (
               <button
                 onClick={onEnterGame}
-                className="group mt-3 md:mt-4 mx-auto flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/30 border border-amber-300/40 hover:border-amber-200 transition-all cursor-pointer"
+                className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/30 border border-amber-300/40 hover:border-amber-200 transition-all cursor-pointer"
               >
                 <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400 text-black">NEW</span>
                 <Gamepad2 size={14} className="text-amber-300" />
                 <span className="text-amber-100 font-bold tracking-[0.2em] text-[10px] md:text-xs">紙箱人X 遊戲開發中</span>
               </button>
             )}
+            </div>
           </motion.div>
         </motion.div>
       </div>

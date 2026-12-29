@@ -2,6 +2,8 @@
 // 只負責「找到」，不會公開任何東西；是否上架由後台「待審作品」決定。
 // 用法：node scripts/check-releases.mjs
 import { readFile, writeFile } from 'node:fs/promises';
+import { isJianghuVideo } from './jianghu.mjs';
+import { channelFeed, get } from './youtube.mjs';
 
 const OUT = new URL('../public/pending-releases.json', import.meta.url);
 const MAX_ITEMS = 300;
@@ -14,45 +16,18 @@ const CHANNELS = [
 ];
 const APPLE_ARTIST_ID = '1765920948';
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-async function get(url) {
-  let last;
-  for (let i = 0; i < 4; i++) {
-    if (i) await sleep(3000 * i);
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      if (res.ok) return await res.text();
-      last = new Error(`HTTP ${res.status}`);
-    } catch (e) {
-      last = e;
-    }
-  }
-  throw last;
-}
-
-const decode = s => s
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&');
-const pick = (xml, re) => decode(xml.match(re)?.[1] ?? '');
-
 async function youtube(channel) {
-  const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.id}`);
-  const entries = xml.split('<entry>').slice(1);
-  if (!entries.length) throw new Error('讀不到任何影片');
-  return entries.flatMap(e => {
-    const id = pick(e, /<yt:videoId>([^<]+)/);
-    const title = pick(e, /<title>([^<]*)/);
-    const isShort = /rel="alternate" href="[^"]*\/shorts\//.test(e);
+  return (await channelFeed(channel.id)).flatMap(({ id, title, published, isShort }) => {
     const isDevlog = /製作日誌|試玩版/.test(title);
-    if (!id || (isShort && !isDevlog)) return []; // Shorts 宣傳短片不列入，遊戲日誌例外
+    if (isShort && !isDevlog) return []; // Shorts 宣傳短片不列入，遊戲日誌例外
+    if (isJianghuVideo(title)) return []; // 電子江湖專頁會自動更新，不必審核
     return [{
       key: `yt_${id}`,
       type: isDevlog ? 'devlog' : 'video',
       title,
       url: `https://www.youtube.com/watch?v=${id}`,
       image: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-      date: pick(e, /<published>([^<]+)/).slice(0, 10),
+      date: published.slice(0, 10),
       source: `YouTube ${channel.handle}`,
     }];
   });

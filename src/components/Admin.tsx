@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
 import { getDirectImageUrl } from '../lib/imageUrl';
 import { signInWithPopup, onAuthStateChanged, User, signOut } from 'firebase/auth';
-import { doc, getDocFromServer, setDoc, collection, getDocsFromServer, deleteDoc } from 'firebase/firestore';
+import { doc, getDocFromServer, setDoc, collection, getDocsFromServer, deleteDoc, writeBatch } from 'firebase/firestore';
 import { motion } from 'motion/react';
 import { LOCATIONS, LocationData, TimelineEvent, MainLine, Singer, Album, DEFAULT_SINGERS, DEFAULT_ALBUMS } from '../constants';
 import { Save, LogOut, ChevronLeft, Image as ImageIcon, Music, Type, ExternalLink, X, GitBranch, History, Trash2, Disc } from 'lucide-react';
 import { getSpotifyEmbedUrl } from './SingerAlbums';
 import { ImageUploadInput } from './ImageUploadInput';
 import PendingReleases from './PendingReleases';
+import { MAP_UPDATE } from '../content/mapUpdate';
 
 const ADMIN_EMAIL = "dobe2589@gmail.com";
 
@@ -367,6 +368,24 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       setFeedback({ msg: '全域設定與封面已儲存成功！', type: 'success' });
     } catch (e) {
       handleFirestoreError(e, OperationType.WRITE, 'config/general');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Only touches the listed fields, and all of them succeed or fail together.
+  const applyMapUpdate = async () => {
+    setSaving(true);
+    try {
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'config', 'general'), MAP_UPDATE.config);
+      for (const [id, fields] of Object.entries(MAP_UPDATE.locations)) batch.update(doc(db, 'locations', id), fields);
+      await batch.commit();
+      setFeedback({ msg: '地圖更新已套用', type: 'success' });
+      await fetchData();
+    } catch (e: any) {
+      console.error(e);
+      setFeedback({ msg: `套用失敗：${e.message}`, type: 'error' });
     } finally {
       setSaving(false);
     }
@@ -731,6 +750,17 @@ const Admin: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
         {activeTab === 'locations' ? (
           <>
+            {mapBg !== MAP_UPDATE.config.mapBackgroundUrl && (
+              <section className="mb-8 p-6 rounded-2xl border border-accent/40 bg-accent/10">
+                <h2 className="font-bold mb-2">電子江湖地圖更新</h2>
+                <p className="text-sm text-white/70 leading-relaxed mb-4">
+                  換上新地圖、開放電子江湖，並把守護者換成機械觀音與錯誤眼球。影片和播放清單不會變動，但會蓋掉這一頁尚未儲存的修改。
+                </p>
+                <button onClick={applyMapUpdate} disabled={saving} className="px-5 py-3 bg-accent text-black text-sm font-bold rounded-lg disabled:opacity-50">
+                  {saving ? '套用中…' : '套用電子江湖地圖更新'}
+                </button>
+              </section>
+            )}
             {/* General Settings */}
         <section className="mb-16">
           <div className="glass p-6 rounded-2xl space-y-6">
